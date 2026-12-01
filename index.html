@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zahra Nawaz · Design Portfolio</title>
+<meta name="description" content="Zahra Nawaz: human-centred AI, health, telecom and climate design portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a designer's monograph: confident, warm, precise; every project told as problem, people, system, interface, process
+   IDEA   a printed design annual: an index of covers, then each project as a spread with a big statistic, a system plate and a wireframe plate
+   PICTURE the index itself: 22 generative covers, each drawn in its theme's ink (health pulses, telecom waves, city grids, leaves, graphs)
+   COLOUR paper white / ink #141218; five theme inks: rose, cobalt, tangerine, leaf, violet; night = same inks on #111015
+   TYPE   Fraunces (display) + Inter (text)
+   LAYOUT laptop: modest intro, filter row, 3-col cover grid; case = full-width title band, then 2-col spreads; phone: 1 col */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111015);--ink:light-dark(#141218,#f2eff5);--soft:light-dark(#5f5a68,#b3acbd);--rule:light-dark(#e8e4ec,#2a2631);--card:light-dark(#f7f5f9,#1a1820);--paper:light-dark(#ffffff,#16141b);
+--H:light-dark(#c8336b,#ff6f9c);--T:light-dark(#2547d0,#7d96ff);--C:light-dark(#e2552d,#ff8a63);--E:light-dark(#2f8f5b,#5cc98c);--L:light-dark(#7a3fc1,#b48cf2);--acc:var(--H)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,88px);font-weight:800}
+h2{font-size:clamp(30px,4.2vw,52px);font-weight:800}
+h3{font-size:clamp(20px,2vw,24px);font-weight:600}
+p{margin:0 0 14px;max-width:68ch}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.band{padding-block:clamp(32px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;padding:14px max(5vw,16px)}
+nav .logo{font-family:Fraunces,serif;font-weight:800;font-size:21px;text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:20px;overflow-x:auto}
+nav .links a{text-decoration:none;font-size:15px;color:var(--soft);padding:6px 0;flex:none}
+nav .links a:hover,nav .links a:focus-visible{color:var(--ink)}
+.intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:end}
+.intro .lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft)}
+.intro .lead b{color:var(--ink);font-weight:600}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.big div{border-top:2px solid var(--ink);padding-top:8px}
+.big b{display:block;font-family:Fraunces,serif;font-size:clamp(26px,3vw,38px);line-height:1}
+.big span{font-size:13px;color:var(--soft)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 22px}
+.filters button{border:1.5px solid var(--rule);background:transparent;border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;font-size:15px;display:flex;align-items:center;gap:8px}
+.filters button i{width:10px;height:10px;border-radius:50%;background:var(--c,var(--ink))}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:focus-visible,.card:focus-visible,.pager a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
+.card{display:block;text-decoration:none;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--rule);transition:transform .25s ease}
+.card:hover{transform:translateY(-4px)}
+.cover{aspect-ratio:16/10;position:relative;background:color-mix(in srgb,var(--c) 12%,var(--paper));overflow:hidden}
+.cover svg{position:absolute;inset:0;width:100%;height:100%}
+.card .meta{padding:14px 16px 18px}
+.card .cat{font-size:13px;font-weight:600;color:var(--c)}
+.card h3{margin-top:4px;font-size:21px}
+.card p{font-size:14px;color:var(--soft);margin:6px 0 0}
+.about{border-top:1px solid var(--rule)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,60px)}
+.tl div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid var(--rule)}
+.tl span{font-weight:600;white-space:nowrap}.tl p{margin:0;color:var(--soft)}.tl p b{color:var(--ink)}
+.aw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin-top:18px}
+.aw div{border-top:3px solid var(--H);padding-top:8px}.aw b{display:block;font-family:Fraunces,serif;font-size:19px;line-height:1.15}.aw span{font-size:14px;color:var(--soft)}
+.contact{background:var(--ink);color:var(--bg)}
+.contact a{color:var(--bg)}
+.contact .wrap{display:flex;flex-wrap:wrap;gap:20px 60px;align-items:end;justify-content:space-between}
+footer{padding:18px max(5vw,16px);font-size:13px;color:var(--soft)}
+/* case study */
+#case{display:none}
+body.reading #home{display:none}body.reading #case{display:block}
+.chead{background:color-mix(in srgb,var(--c) 14%,var(--bg));border-bottom:1px solid var(--rule)}
+.chead .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:15px;color:var(--soft);margin-bottom:18px;min-height:44px}
+.chead .cat{font-weight:600;color:var(--c);margin-bottom:8px;display:block}
+.chead .cover{border-radius:20px;border:1px solid var(--rule)}
+.chead p.k{font-size:clamp(17px,1.6vw,20px);color:var(--soft);margin-top:16px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.facts span{border:1px solid var(--rule);background:var(--paper);border-radius:999px;padding:5px 12px;font-size:14px}
+.sec{border-bottom:1px solid var(--rule)}
+.sec .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,60px);align-items:start}
+.lbl{font-family:Fraunces,serif;font-size:clamp(24px,2.6vw,34px);font-weight:600;margin-bottom:10px}
+.lbl small{display:block;font-family:Inter,sans-serif;font-size:14px;font-weight:600;color:var(--c);letter-spacing:0;margin-bottom:6px}
+.stat b{display:block;font-family:Fraunces,serif;font-weight:800;font-size:clamp(48px,7vw,92px);line-height:.95;color:var(--c)}
+.stat span{display:block;margin-top:8px;color:var(--soft);max-width:34ch}
+.chart{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:clamp(16px,2.2vw,26px)}
+.chart h4{margin:0 0 14px;font-size:16px}
+.cr{display:grid;grid-template-columns:minmax(6em,9em) minmax(0,1fr) max-content;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.cr .tr{height:22px;background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:5px;overflow:hidden}
+.cr .tr i{display:block;height:100%;background:color-mix(in srgb,var(--c) 45%,var(--paper));border-radius:5px}
+.cr.hl .tr i{background:var(--c)}
+.cr .v{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.src{font-size:13px;color:var(--soft);margin-top:12px}.src a{color:var(--c)}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:20px}
+.outs div{border-left:3px solid var(--c);padding-left:12px}.outs b{display:block;font-family:Fraunces,serif;font-size:28px;line-height:1.1}.outs span{font-size:14px;color:var(--soft)}
+.arch{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:28px;position:relative}
+.layer{position:relative}
+.layer h5{margin:0 0 10px;font-size:13px;font-weight:700;color:var(--c)}
+.layer .n{border:1.5px solid var(--ink);background:var(--paper);border-radius:10px;padding:9px 11px;font-size:14px;margin-bottom:8px;line-height:1.3}
+.layer .n.k{background:var(--c);border-color:var(--c);color:#fff}
+.layer:not(:last-child)::after{content:"";position:absolute;right:-22px;top:50%;width:16px;height:2px;background:var(--ink)}
+.layer:not(:last-child)::before{content:"";position:absolute;right:-24px;top:calc(50% - 5px);border:6px solid transparent;border-left:8px solid var(--ink);border-right:0}
+.plate{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:clamp(16px,2.4vw,30px)}
+.dec{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.dec li{padding-left:22px;position:relative}.dec li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:3px;background:var(--c)}
+.sdlc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:p}
+.sdlc div{padding:14px 14px 14px 0;border-top:3px solid var(--c);position:relative}
+.sdlc div::before{content:"";position:absolute;top:-8px;left:0;width:13px;height:13px;border-radius:50%;background:var(--c);border:3px solid var(--bg)}
+.sdlc b{display:block;font-size:15px;margin-top:6px}.sdlc span{font-size:14px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{border:1.5px solid var(--rule);border-radius:8px;padding:5px 10px;font-size:14px}
+/* wireframes */
+.wfwrap{display:flex;justify-content:center}
+.ph{width:min(280px,100%);border:2.5px solid var(--ink);border-radius:34px;background:var(--paper);padding:14px 12px 18px;box-shadow:14px 14px 0 color-mix(in srgb,var(--c) 22%,transparent)}
+.ph .sb{display:flex;justify-content:space-between;font-size:11px;color:var(--soft);padding:0 10px 8px}
+.ph .tt,.dk .tt{font-weight:700;font-size:15px;padding:4px 8px 10px;border-bottom:1.5px solid var(--rule);display:flex;justify-content:space-between;gap:8px}
+.ph .bd{display:grid;gap:9px;padding:12px 4px 0;font-size:13px}
+.dk{width:100%;border:2.5px solid var(--ink);border-radius:14px;background:var(--paper);box-shadow:14px 14px 0 color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden}
+.dk .chrome{display:flex;gap:6px;padding:9px 12px;border-bottom:1.5px solid var(--rule)}.dk .chrome i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink)}
+.dk .tt{padding:12px 16px}
+.dk .cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px;padding:14px 16px 18px;font-size:13px}
+.dk .col{display:grid;gap:10px;align-content:start}
+.w-h{font-weight:700;font-size:14px}
+.w-t{color:var(--soft)}
+.w-card{border:1.5px solid var(--ink);border-radius:10px;padding:8px 10px}.w-card b{display:block}
+.w-bar{display:grid;gap:4px}.w-bar div{height:8px;background:var(--rule);border-radius:4px;overflow:hidden}.w-bar i{display:block;height:100%;background:var(--c)}
+.w-chips{display:flex;flex-wrap:wrap;gap:6px}.w-chips span{border:1.5px solid var(--ink);border-radius:999px;padding:2px 9px;font-size:12px}
+.w-btn{background:var(--ink);color:var(--bg);border-radius:10px;padding:9px;text-align:center;font-weight:600}
+.w-img{border:1.5px dashed var(--ink);border-radius:10px;min-height:92px;display:grid;place-items:center;color:var(--soft);background:repeating-linear-gradient(135deg,transparent 0 9px,color-mix(in srgb,var(--ink) 5%,transparent) 9px 10px)}
+.w-chat{max-width:86%;border:1.5px solid var(--ink);border-radius:12px;padding:7px 10px}.w-chat.me{justify-self:end;background:var(--c);border-color:var(--c);color:#fff}
+.w-row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--rule);padding-bottom:5px}.w-row b{white-space:nowrap}
+.w-map{aspect-ratio:16/10;border:1.5px solid var(--ink);border-radius:10px;position:relative;overflow:hidden;background:linear-gradient(var(--rule) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--rule) 1px,transparent 1px) 0 0/24px 24px}
+.w-map i{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--c);opacity:.85}
+.w-map i.o{background:transparent;border:2px dashed var(--c);width:46px;height:46px}
+.w-spark{height:70px;border:1.5px solid var(--ink);border-radius:10px;position:relative;overflow:hidden}.w-spark svg{position:absolute;inset:0;width:100%;height:100%}
+.w-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.5em,1fr));gap:8px}.w-kpis div{border:1.5px solid var(--ink);border-radius:10px;padding:6px 8px}.w-kpis b{display:block;font-size:17px}
+.ur{font-family:'Noto Nastaliq Urdu',serif;direction:rtl;line-height:2.1}
+.note{font-size:13px;color:var(--soft);margin-top:12px}
+.pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pager a{text-decoration:none;display:block;max-width:48%;min-height:44px}.pager small{color:var(--soft);display:block}.pager b{font-family:Fraunces,serif;font-size:clamp(18px,2vw,24px)}
+.scroll{overflow-x:auto}
+.erd,.seq{display:block;width:100%;height:auto}
+.slide .arch{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(10px,2vw,28px)}.slide .layer{display:block}.slide .layer::before,.slide .layer::after{display:none}
+.erd text,.seq text{font-family:Inter,sans-serif;fill:var(--ink)}.erd .eh{font-weight:700;font-size:15px;fill:#fff}.erd .ef{font-size:13px}.erd .et{font-size:12px;fill:var(--soft)}.seq .sa{font-size:13px;font-weight:600}.seq .sm{font-size:12.5px;paint-order:stroke;stroke:var(--card);stroke-width:5px}
+.api{border-collapse:collapse;width:100%;font-size:14px}.api th{text-align:left;font-size:13px;color:var(--soft);border-bottom:1.5px solid var(--ink);padding:6px 8px}.api td{border-bottom:1px solid var(--rule);padding:8px;vertical-align:top}.api code{font-size:13px;white-space:nowrap}
+.m{font-size:11px;font-weight:700;border-radius:5px;padding:2px 6px;color:#fff;background:var(--ink)}.m-GET{background:#2f8f5b}.m-POST{background:#2547d0}.m-PATCH,.m-PUT{background:#b26b00}.m-WS{background:#7a3fc1}
+.flowsc{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,40px);flex-wrap:wrap}.flowsc figure{margin:0;flex:1 1 300px;max-width:560px;display:flex;flex-direction:column;align-items:center}.flowsc figcaption{font-size:14px;color:var(--soft);margin-top:18px}.flowsc .arr{font-size:34px;color:var(--c)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:26px 0 0;padding:0;list-style:none;counter-reset:n}.notes li{counter-increment:n;padding-left:40px;position:relative}.notes li::before{content:counter(n);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.mk{position:relative}.mk::after{content:attr(data-n);position:absolute;right:-12px;top:-10px;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 3px var(--paper)}
+.ph .tabs{display:flex;justify-content:space-around;border-top:1.5px solid var(--rule);margin-top:12px;padding-top:9px;font-size:11px;font-style:normal}.ph .tabs i{font-style:normal;color:var(--soft)}.ph .tabs i.on{color:var(--c);font-weight:700}
+.dk .chrome span{margin-left:10px;font-size:11px;color:var(--soft);border:1px solid var(--rule);border-radius:6px;padding:0 10px}
+.dkb{display:grid;grid-template-columns:96px minmax(0,1fr)}.side{border-right:1.5px solid var(--rule);padding:12px 10px;display:grid;gap:10px;align-content:start;font-size:12px}.side b{color:var(--c);font-size:18px}.side i{font-style:normal;color:var(--soft)}.side i.on{color:var(--ink);font-weight:700}
+.w-chips span.on{background:var(--ink);color:var(--bg)}
+.w-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:11px;text-align:center}.w-cal em{font-style:normal;color:var(--soft)}.w-cal i{font-style:normal;border:1px solid var(--rule);border-radius:6px;padding:3px 0}.w-cal i.on{background:var(--c);color:#fff;border-color:var(--c)}.w-cal i.now{outline:2px solid var(--ink)}
+.w-tg{width:34px;height:20px;border-radius:10px;background:var(--rule);position:relative;flex:none}.w-tg i{position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 1px var(--ink)}.w-tg.on{background:var(--c)}.w-tg.on i{left:17px}
+.w-sl{position:relative;overflow:visible!important}.w-sl u{position:absolute;top:-5px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--paper);border:2px solid var(--c)}
+.w-search{border:1.5px solid var(--ink);border-radius:999px;padding:6px 12px;color:var(--soft)}
+.w-table{width:100%;border-collapse:collapse;font-size:12px}.w-table th{text-align:left;color:var(--soft);font-weight:600;border-bottom:1.5px solid var(--ink);padding:4px}.w-table td{border-bottom:1px solid var(--rule);padding:5px 4px}
+.w-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.w-grid i{font-style:normal;aspect-ratio:1;border:1.5px solid var(--ink);border-radius:8px;display:grid;place-items:end center;padding-bottom:4px;font-size:11px;background:color-mix(in srgb,var(--c) 10%,transparent)}
+.w-tl{display:flex;align-items:flex-end;gap:4px;height:60px;border-bottom:1.5px solid var(--ink)}.w-tl i{flex:1;background:var(--rule);border-radius:3px 3px 0 0}.w-tl i.on{background:var(--c)}
+.w-tree{display:grid;gap:8px;font-size:12px;text-align:center}.w-tree div{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.w-tree span{border:1.5px solid var(--ink);border-radius:8px;padding:3px 8px}.w-tree span.on{background:var(--c);border-color:var(--c);color:#fff}
+.w-ladder{display:grid;gap:8px;border-left:2px dashed var(--rule);border-right:2px dashed var(--rule);padding:6px 0;font-size:12px}.w-ladder div{height:22px;border-bottom:2px solid var(--ink);margin:0 10px 0 4px;position:relative}.w-ladder div.r{margin:0 4px 0 10px}.w-ladder div.on{border-color:var(--c)}.w-ladder span{position:absolute;left:50%;transform:translateX(-50%);top:0;white-space:nowrap;background:var(--paper);padding:0 4px}
+.w-gr svg{position:absolute;inset:0;width:100%;height:100%}
+.deck{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:16px;outline:none}.deck:focus-visible{outline:3px solid var(--c)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:thin}
+.slide{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:16/9;background:var(--paper);border:1px solid var(--rule);border-radius:12px;position:relative;overflow:hidden;padding:clamp(18px,4%,48px);display:flex;flex-direction:column;justify-content:center}
+.slide em{position:absolute;right:16px;bottom:12px;font-style:normal;font-size:12px;color:var(--soft)}
+.slide .cat{font-weight:700;color:var(--c);font-size:clamp(12px,1.4vw,15px);margin-bottom:10px;display:block}
+.sl{height:100%;display:flex;flex-direction:column;justify-content:center}
+.s1{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4%;align-items:center}.s1 h2{font-size:clamp(28px,5vw,64px)}.s1 p{color:var(--soft);font-size:clamp(13px,1.6vw,19px);margin-top:10px}.s1 small{color:var(--soft)}.s1 .cv{position:relative;aspect-ratio:16/11;border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--c) 12%,var(--paper))}.s1 .cv svg{position:absolute;inset:0;width:100%;height:100%}
+.s2 b{font-family:Fraunces,serif;font-size:clamp(48px,11vw,150px);line-height:.9;color:var(--c)}.s2 p{font-size:clamp(14px,2vw,24px);max-width:30ch;margin-top:12px}
+.s3 .q{font-family:Fraunces,serif;font-size:clamp(15px,2.3vw,30px);line-height:1.3;max-width:42ch;margin:0}
+.s4 .arch{transform-origin:left top}.s4 .layer .n{font-size:clamp(10px,1.2vw,14px);padding:5px 8px}
+.s5 ol{margin:0;padding-left:1.2em;font-family:Fraunces,serif;font-size:clamp(16px,2.6vw,32px);line-height:1.3;display:grid;gap:.4em}
+.s6 .sdlc span{font-size:clamp(11px,1.2vw,14px)}
+.dctl{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.dctl button{min-height:44px;min-width:44px;border:1.5px solid var(--ink);background:var(--paper);border-radius:10px;padding:0 14px;cursor:pointer}.dctl button:last-child{margin-left:auto;background:var(--ink);color:var(--bg)}
+.deck:fullscreen{display:flex;flex-direction:column;justify-content:center;background:var(--bg);padding:3vw}.deck:fullscreen .slide{aspect-ratio:auto;height:80vh}
+@media(max-width:600px){.s1{grid-template-columns:minmax(0,1fr)}.s1 .cv{display:none}.s4 .arch{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}.s4 .layer{display:block}.s4 .layer::before,.s4 .layer::after{display:none}.s4 .layer .n{font-size:9px;padding:3px}.s4 .layer h5{font-size:10px}.s6 .sdlc{grid-template-columns:repeat(5,minmax(0,1fr))}.s6 .sdlc span{display:none}.slide{aspect-ratio:4/3}.dkb{grid-template-columns:minmax(0,1fr)}.side{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.intro,.about .wrap,.chead .wrap,.sec .wrap{grid-template-columns:minmax(0,1fr)}.arch{grid-auto-flow:row;grid-auto-columns:auto;gap:26px}.layer:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-18px;width:2px;height:12px}.layer:not(:last-child)::before{right:auto;left:calc(50% - 5px);top:auto;bottom:-24px;border:6px solid transparent;border-top:8px solid var(--ink);border-bottom:0}.layer{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px}.layer h5{grid-column:1/-1;margin:0}.layer .n{margin:0}.sdlc{grid-template-columns:repeat(auto-fit,minmax(10em,1fr));row-gap:18px}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.big{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.aw{grid-template-columns:minmax(0,1fr)}.tl div{grid-template-columns:minmax(0,1fr);gap:2px}.dk .cols{grid-template-columns:minmax(0,1fr)}.cr{grid-template-columns:minmax(0,1fr) max-content}.cr .tr{grid-column:1/-1;grid-row:2}.pager a{max-width:100%}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="#">Zahra Nawaz</a><div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div></div></nav>
+
+<main id="home">
+<section class="band" id="work"><div class="wrap">
+<div class="intro">
+<div><h1>Designing technology for the people it usually forgets.</h1></div>
+<div><p class="lead">I am <b>Zahra Nawaz</b>, an engineer and designer from Pakistan. I start with a person and a number: a mother no one screens, a farmer who loses a crop, a village the signal never reaches. Then I design the whole system, from the sensor to the screen she holds.</p>
+<div class="big"><div><b>22</b><span>systems designed</span></div><div><b>5</b><span>areas of impact</span></div><div><b>Best Design</b><span>Award for Juno, 2023</span></div></div></div>
+</div>
+<div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band about" id="about"><div class="wrap">
+<div>
+<h2>About</h2>
+<p style="margin-top:16px">I am a Data &amp; AI Engineer at Huawei, where I design tools that turn 4G/5G network data into experiences people can feel. In Shanghai I worked with Huawei's R&amp;D teams on mobility, layer offloading and spectrum sharing, where my optimisation strategies delivered a 10% gain in spectral efficiency.</p>
+<p>My best work sits where engineering meets care: a health app that listens in a woman's own language, a camera that helps a farmer save a field, a network that notices before a call drops. I am applying to Stanford's MS in Design to learn to do this with more rigour, and at a larger scale.</p>
+<div class="aw">
+<div><b>Best Design Award</b><span>Juno, Huawei Seeds for the Future, 2023</span></div>
+<div><b>Toyota Dream Car, national winner</b><span>Sent to the World Contest in Japan, 2018</span></div>
+<div><b>3rd in Pakistan, FBISE SSC</b><span>Out of 85,000+ candidates, 2017</span></div>
+<div><b>Youngest Employee of the Year</b><span>Huawei Pakistan; Best Newcomer 2024; Shining Star</span></div>
+</div>
+</div>
+<div class="tl">
+<div><span>2024 – now</span><p><b>Data &amp; AI Engineer, Huawei</b> · Jazz project, Islamabad</p></div>
+<div><span>2025 – 2026</span><p><b>R&amp;D rotation, Huawei Shanghai</b> · 4G/5G user experience</p></div>
+<div><span>2023</span><p><b>U.S. Embassy Islamabad</b> · Software engineering intern</p></div>
+<div><span>2023</span><p><b>Huawei Seeds for the Future, Uzbekistan</b> · Juno</p></div>
+<div><span>2023 – 2024</span><p><b>UET Taxila</b> · Research assistant, Dr Aun Irtaza</p></div>
+<div><span>2022</span><p><b>Greenie Web, Singapore</b> · Green software intern</p></div>
+<div><span>2020 – 2024</span><p><b>BSc Computer Science, UET Taxila</b> · CGPA 3.7/4.0</p></div>
+<div><span>Talks</span><p><b>TEDx speaker</b> on digital inclusion · guest speaker at Air University and SUMUD MUN</p></div>
+</div>
+</div></section>
+</main>
+
+<main id="case"></main>
+
+<section class="band contact" id="contact"><div class="wrap">
+<div><h2>Let's design something that matters.</h2></div>
+<div><p style="margin:0">zahramujahid739@gmail.com</p><p style="margin:0"><a href="https://www.linkedin.com/in/zahramujahid">linkedin.com/in/zahramujahid</a></p></div>
+</div></section>
+<footer>© Zahra Nawaz · Islamabad, Pakistan · Statistics link to their sources. Wireframes show interface designs; values inside them are illustrative.</footer>
+
+<script>
+{
+const CATS={H:['Health','var(--H)'],T:['Networks','var(--T)'],C:['Cities & safety','var(--C)'],E:['Earth & climate','var(--E)'],L:['Learning & social','var(--L)']};
+const P=[
+{s:'juno',c:'H',t:'Juno',k:'Maternal and menstrual health, screened in her own language',
+ i:['In Pakistan, roughly one new mother in three shows signs of depression. A pooled review of 43 studies and 17,544 women put postnatal depression at 30% and antenatal depression at 37%. Stigma, literacy and distance mean few are ever screened.','Juno turns screening into a conversation. It speaks with women in their native language, tracks cycles to catch menstrual abnormalities early, and ends every check-in with one kind, clear next step.'],
+ st:['30%','of Pakistani mothers show postnatal depression in pooled studies'],
+ ch:{h:'Perinatal depression, share of women',u:'%',r:[['Antenatal, Pakistan',37,1],['Postnatal, Pakistan',30,1],['High-income countries',10]],src:[['Atif et al., pooled review','https://www.pubmed.gov/33580505/'],['Padhani et al., 2024','https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11318492/']]},
+ out:[['Best Design','Award, Huawei Seeds for the Future 2023'],['1 of 7','selected from Pakistan']],
+ a:[['Reach',['Voice-first app','Native language']],['Screen',['Conversational check-in','Cycle tracking']],['Assess',['Risk scoring','Clinician rules'],1],['Care',['Lady Health Worker referral','Gentle reminders']]],
+ w:{t:'phone',h:'Juno',r:'Urdu',i:[['chat','ai','<span class="ur">السلام علیکم! آج آپ کی طبیعت کیسی ہے؟</span>'],['chat','me','<span class="ur">بہت تھکی ہوئی ہوں</span>'],['chat','ai','<span class="ur">کیا یہ دو ہفتوں سے ہے؟</span>'],['chips',['ہاں','نہیں','پتا نہیں']],['bar','Check-in score: follow up',62],['btn','Talk to a health worker']]},
+ d:['No forms: questions arrive one at a time, like a friend asking','Voice and native script first, English last','Every result ends with an action, never just a score'],
+ sd:['Interviews with women and health workers','Screens and conversation scripts','App, chat engine, risk rules','Role-play testing with peers','Pitched and awarded Best Design'],
+ sk:['Conversational AI','Mobile app','Urdu NLP','Risk scoring','User research']},
+{s:'pcos',c:'H',t:'PCOS Early',k:'Finding polycystic ovary syndrome in girls before it finds them',
+ i:['Studies report PCOS in about half of Pakistani women seen in clinics, far above the 20 to 33% reported in Western populations. A Karachi hospital study saw symptoms in girls as young as 12 or 13. Most are diagnosed years late, after weight gain, infertility or diabetes have set in.','PCOS Early lets a girl log her cycle and symptoms privately, screens her risk with a questionnaire built on clinical criteria, and turns the result into a summary she can show a doctor.'],
+ st:['52%','prevalence reported among Pakistani women in clinical studies'],
+ ch:{h:'Reported PCOS prevalence, women of reproductive age',u:'%',r:[['Pakistan',52,1],['British',33],['Finnish',21.6]],src:[['Butt et al., BMC Women\'s Health 2024','https://link.springer.com/content/pdf/10.1186/s12905-023-02866-3.pdf'],['Dawn, Civil Hospital Karachi study','https://www.dawn.com/news/1963968']]},
+ a:[['Track',['Cycle log','Acne, hair, weight']],['Screen',['Rotterdam-based questions','ML risk score'],1],['Explain',['Plain-language result','Doctor-ready summary']],['Support',['Lifestyle plan','Specialist referral']]],
+ w:{t:'phone',h:'My cycle',i:[['h','Cycle day 41'],['bar','Longer than your usual 30 days',80],['chips',['Acne','Hair growth','Tired']],['card','Some signs match PCOS','This is not a diagnosis. A doctor can confirm.'],['btn','Make my doctor summary']]},
+ d:['Private by default: no names, no photos','Language a 15-year-old understands','Hands the girl a document, not just advice'],
+ sd:['Literature review and gynaecologist input','Symptom flow and result screens','Tracker and screening model','Testing with university students','Pilot plan with clinics'],
+ sk:['Python','Scikit-learn','Mobile UI','Clinical criteria']},
+{s:'tb',c:'H',t:'TB Lens',k:'Early tuberculosis detection for men over 60',
+ i:['Pakistan carries 6.3% of the world\'s tuberculosis burden, and its incidence is close to three times the global average. Men make up 55% of TB cases worldwide, and older men who smoke or have diabetes face higher risk, yet many are tested late.','TB Lens pairs a short symptom check with a chest X-ray model, then pushes the right next test (sputum or GeneXpert) and follows the patient through treatment.'],
+ st:['266','new TB cases per 100,000 people in Pakistan, 2024'],
+ ch:{h:'TB incidence, cases per 100,000 people, 2024',u:'',r:[['Pakistan',266,1],['World average',98.83]],src:[['TheGlobalEconomy (WHO data)','https://www.theglobaleconomy.com/Pakistan/Tuberculosis/'],['WHO Global TB Report 2024','https://www.who.int/news/item/29-10-2024-tuberculosis-resurges-as-top-infectious-disease-killer']]},
+ a:[['Screen',['Symptom checklist','Chest X-ray']],['Model',['CNN on X-ray','Age, diabetes, smoking'],1],['Triage',['TB likelihood','Test referral']],['Follow',['Treatment reminders','Missed-dose alerts']]],
+ w:{t:'desk',h:'TB Lens · Clinic',l:[['img','Chest X-ray'],['row','Patient','Male, 64'],['row','Cough','6 weeks'],['row','Diabetic','Yes']],r:[['h','TB likelihood'],['bar','High',78],['card','Next step','GeneXpert sputum test today'],['btn','Refer and print slip']]},
+ d:['Designed for a busy clinic: one screen, one decision','Risk factors of older men weigh in, not just the image','Follow-up is part of the product, not an afterthought'],
+ sd:['TB burden and clinic workflow study','Clinic screen and referral slip','X-ray model and risk rules','Validation on public X-ray sets','Clinic pilot plan'],
+ sk:['CNN','Medical imaging','Python','Clinic UX']},
+{s:'crime',c:'C',t:'Watchful',k:'Crime and accident detection from city cameras',
+ i:['Punjab police registered 1,116,035 criminal cases in 2024, and the WHO estimates that around 27,582 people die on Pakistan\'s roads every year. Cameras already watch many of these streets, but no one can watch every screen.','Watchful watches for them. A detector finds people and vehicles in each frame, a sequence model reads how the scene unfolds, and only meaningful events reach an operator, with a clip as evidence.'],
+ st:['1.1M','criminal cases registered in Punjab in 2024'],
+ ch:{h:'Criminal cases registered in Punjab',u:'',r:[['2022',763000],['2024',1116035,1]],src:[['The Express Tribune','https://tribune.com.pk/story/2450980/entertainment'],['The News, 2024','https://www.thenews.com.pk/print/1276990-punjab-police-registered-1-116-035-cases-in-2024']]},
+ out:[['80%+','accuracy separating criminal from normal activity'],['2-stage','YOLO detection + LSTM over time']],
+ a:[['Sense',['CCTV streams','Road cameras']],['Perceive',['Frame sampler','YOLO detector'],1],['Understand',['LSTM over time','Event rules'],1],['Act',['Alert queue','Operator dashboard','Evidence clip']]],
+ w:{t:'desk',h:'Watchful · Operator',l:[['img','Camera 4 · live'],['kpis',[['3','open alerts'],['12','cameras'],['0.9 s','latency']]]],r:[['h','Alerts'],['card','Possible collision','Cam 4 · review now'],['card','Loitering','Cam 2 · low'],['btn','Send to response unit']]},
+ d:['Trust over accuracy: fewer, better alerts','Every alert comes with a short clip','Low-priority events wait, urgent ones interrupt'],
+ sd:['Research with Dr Aun Irtaza, UET Taxila','Operator dashboard and alert levels','YOLO + LSTM pipeline','Evaluation on surveillance video','Continued at NRTC'],
+ sk:['YOLO','LSTM','OpenCV','Python','Dashboard UX']},
+{s:'signals',c:'C',t:'Green Wave',k:'Traffic lights that change with car density',
+ i:['Pakistan had about 4.5 million vehicles in 1990. By 2025 it had over 39 million, and almost all of the growth was private cars and motorcycles. Fixed-timer signals still give an empty lane the same green as a jammed one.','Green Wave counts vehicles per lane from junction cameras and gives green time where the queue is, with an override for ambulances.'],
+ st:['39M+','vehicles in Pakistan in 2025, up from 4.47M in 1990'],
+ ch:{h:'Vehicles in Pakistan, millions',u:'M',r:[['1990',4.47],['2025',39,1]],src:[['PIDE study via ProPakistani','https://propakistani.pk/2026/10/15/number-of-vehicles-in-pakistan-increases-by-over-770-in-35-years/']]},
+ a:[['Sense',['Junction cameras','Lane counters']],['Estimate',['Vehicle detection','Density per lane'],1],['Decide',['Signal timing optimiser','Emergency override'],1],['Act',['Signal controller','City dashboard']]],
+ w:{t:'desk',h:'Green Wave · Junction 14',l:[['map',[[20,30],[30,60],[70,40],[60,70]]],['kpis',[['42','cars N'],['9','cars E'],['31 s','next green']]]],r:[['h','Lanes'],['bar','North · heavy',84],['bar','East · light',18],['bar','South · medium',47],['btn','Hold for ambulance']]},
+ d:['Time follows the queue, not the clock','A hard override for emergency vehicles','Works with existing cameras'],
+ sd:['Junction observation and counts','Signal plan and operator view','Detection and timing logic','Simulation runs','Junction pilot plan'],
+ sk:['Computer vision','Optimisation','Simulation','IoT']},
+{s:'leaf',c:'E',t:'Leaf Doctor',k:'Wilting and disease detection from one phone photo',
+ i:['Agriculture is 23.5% of Pakistan\'s economy and employs over 37% of its workers. When a leaf starts to wilt, a smallholder farmer often has no expert nearby, and the disease spreads while she waits.','Leaf Doctor takes one photo of a leaf, names the disease and says what to do today, in plain words, on any phone.'],
+ st:['37%','of Pakistan\'s workforce is in agriculture'],
+ ch:{h:'Agriculture in Pakistan, FY2025',u:'%',r:[['Share of GDP',23.5],['Share of workforce',37,1]],src:[['Pakistan Economic Survey 2024-25','https://www.finance.gov.pk/survey/chapter_25/2_Agriculture.pdf']]},
+ out:[['~93%','classification accuracy'],['National','finalist, Huawei Innovation Challenge']],
+ a:[['Capture',['Phone camera','Offline cache']],['Model',['Resize & clean','ResNet CNN · PlantVillage'],1],['Explain',['Disease + confidence','Treatment advice']],['Learn',['Field log','Farmer feedback']]],
+ w:{t:'phone',h:'Leaf Doctor',i:[['img','Leaf photo'],['card','Tomato late blight','Act today'],['bar','Confidence',91],['t','Remove affected leaves. Keep leaves dry when watering.'],['btn','Save to my field log']]},
+ d:['One photo, one answer, one action','Large targets for use in the field','Works offline, syncs later'],
+ sd:['Farmer needs, with Dr Javed Iqbal','Capture-to-advice flow','ResNet fine-tuned on PlantVillage','Accuracy and field tests','National finals pitch'],
+ sk:['ResNet','PyTorch','PlantVillage','Mobile UX']},
+{s:'green',c:'E',t:'GreenLedger',k:'Blockchain tokens that reward verified green action',
+ i:['In 2022 floods put a third of Pakistan under water, affected 33 million people and caused over $30 billion in damage and losses. Germanwatch ranked Pakistan the country most affected by extreme weather that year. Yet planting a tree or installing solar earns a citizen nothing.','GreenLedger verifies green actions with geo-tagged evidence and mints tokens on a public ledger, so effort becomes visible, countable and rewarded.'],
+ st:['33M','people affected by Pakistan\'s 2022 floods'],
+ ch:{h:'2022 flood damage by sector, US$ billion',u:'$bn',r:[['Housing',5.6,1],['Agriculture & livestock',3.7],['Transport & communications',3.3]],src:[['UNDP post-disaster needs assessment','https://www.undp.org/pakistan/press-releases/pdna-pakistan-floods'],['Dawn, Germanwatch CRI 2025','https://dawn.com/news/1891272']]},
+ a:[['Act',['Tree planting','Solar install','Recycling']],['Verify',['Geo-tagged photo','Verifier review']],['Ledger',['Smart contract','Green token mint'],1],['Use',['Wallet','Rewards','Impact map']]],
+ w:{t:'phone',h:'GreenLedger',i:[['kpis',[['240','tokens'],['18','trees']]],['card','Tree planted · Taxila','Verified · +20 tokens'],['map',[[30,40],[55,62],[72,30]]],['btn','Log a new action']]},
+ d:['Proof before reward, to stop fake claims','The map makes the community\'s impact visible','Simple wallet language, no crypto jargon'],
+ sd:['Climate impact research','Token rules and wallet screens','Smart contracts and verifier flow','Testnet trials','Campus pilot plan'],
+ sk:['Blockchain','Smart contracts','Geo-tagging','Web app']},
+{s:'boat',c:'E',t:'Volt Boat',k:'A solar electric boat for clean water transport',
+ i:['Pakistan\'s oil import bill reached $16.86 billion in FY2025-26, more than the IMF had projected. Boats on lakes, rivers and the coast burn diesel, cost fishermen money every day and leak fuel into the water they depend on.','Volt Boat replaces the engine with a solar-charged battery and electric motor, and gives the skipper one simple screen: charge, range and the way home.'],
+ st:['$16.86bn','Pakistan\'s oil import bill, FY2025-26'],
+ ch:{h:'Oil import bill FY2025-26, US$ billion',u:'$bn',r:[['IMF projection',15.28],['Actual',16.86,1]],src:[['Daily Times','https://dailytimes.com.pk/?p=1525688']]},
+ a:[['Energy',['Solar panels','Battery pack','Shore charging']],['Drive',['Electric motor','Motor controller'],1],['Control',['Battery management','Throttle & steering']],['Monitor',['Range app','Telemetry']]],
+ w:{t:'phone',h:'Volt Boat',i:[['kpis',[['78%','battery'],['14 km','range']]],['bar','Solar input now',64],['spark'],['card','Return home','Enough charge for 9 km'],['btn','Eco mode']]},
+ d:['Range anxiety solved with one honest number','Solar input shown live to build trust','Rugged controls for wet hands'],
+ sd:['Fuel cost and route study','Power system and dashboard','Motor, battery and BMS integration','Water trials','Iteration on range'],
+ sk:['Electrical design','BMS','Solar','Embedded','Mobile UI']},
+{s:'fashion',c:'E',t:'ReWear',k:'Fashion AI for renewable, circular wardrobes',
+ i:['Textiles earn Pakistan $17.89 billion a year, more than half of all its exports. Yet many clothes are worn only a few times before they are thrown away.','ReWear photographs your wardrobe, uses AI to suggest new outfits from what you already own, and points worn pieces to repair, swap or upcycling instead of the bin.'],
+ st:['55.8%','of Pakistan\'s exports are textiles, FY2025'],
+ ch:{h:'Pakistan textile exports, US$ billion',u:'$bn',r:[['FY2024',16.66],['FY2025',17.89,1],['FY2026',18]],src:[['Dawn','https://www.dawn.com/news/1925150'],['Business Recorder, PTC report','https://www.brecorder.com/news/amp/40448369']]},
+ a:[['Input',['Wardrobe photos','Style profile']],['AI',['Garment recognition','Outfit generator','Upcycle ideas'],1],['Circular',['Swap & resell','Tailor network']],['Impact',['Wears per item','Waste avoided']]],
+ w:{t:'phone',h:'ReWear',i:[['img','Today\'s outfit'],['chips',['Kurta','Denim','Dupatta']],['card','Worn 3 times','Try it with your white shalwar'],['btn','Find a tailor nearby']]},
+ d:['Starts from what you own, not what to buy','Cultural wardrobe, not a Western template','Rewards wear count, the real green metric'],
+ sd:['Wardrobe interviews','Outfit and repair flows','Garment model and generator','Tests with students','Iteration on suggestions'],
+ sk:['Computer vision','Generative AI','Mobile UX']},
+{s:'traffic',c:'T',t:'Demand Radar',k:'Traffic prediction and suppressed-traffic forecasting',
+ i:['Pakistan\'s broadband subscriptions grew 151%, from 58.7 million in 2018 to 147.2 million in March 2025. Networks plan capacity from traffic they can see, but a congested cell hides demand: people simply give up.','Demand Radar forecasts traffic per cell and estimates the suppressed demand behind congestion, so investment goes where people are being turned away.'],
+ st:['+151%','growth in broadband subscriptions, 2018 to 2025'],
+ ch:{h:'Broadband subscriptions, millions',u:'M',r:[['FY2018',58.7],['Mar 2025',147.2,1]],src:[['ProPakistani, PTA data','https://propakistani.pk/2025/06/09/pakistanis-used-28-billion-gbs-of-internet-in-fy2024-25/']]},
+ a:[['Data',['Hourly cell KPIs','PRB use','Events calendar']],['Features',['Seasonality','Congestion flags','Geo clusters']],['Models',['Time-series forecaster','Suppressed-demand estimator'],1],['Plan',['Hotspot map','Expansion list']]],
+ w:{t:'desk',h:'Demand Radar',l:[['spark'],['map',[[25,35],[48,58],[70,28],[64,70]]]],r:[['h','Top hotspots'],['row','ISB-0412','+38% hidden'],['row','RWP-0187','+22% hidden'],['row','LHR-0921','+17% hidden'],['btn','Export expansion plan']]},
+ d:['Shows demand that is invisible in raw traffic','Ranks sites by people turned away','Planner-friendly export'],
+ sd:['Planning team interviews (Huawei)','Hotspot views','Forecast and suppression models','Back-testing on history','Used in planning reviews'],
+ sk:['Python','Time series','Geospatial','pandas']},
+{s:'ret',c:'T',t:'Tilt',k:'Coverage holes and automatic antenna tilt (RET) adjustment',
+ i:['GSMA found that 19% of Pakistanis live with no mobile broadband coverage at all, and many more get a weak one. Often the tower is there, but the antenna points the wrong way, overshooting one village and missing the next.','Tilt finds coverage holes and overshoot from measurements and complaints, then recommends and applies remote electrical tilt changes, checking that nothing got worse.'],
+ st:['19%','of Pakistanis live outside mobile broadband coverage'],
+ ch:{h:'Mobile internet in Pakistan, 2024, share of population',u:'%',r:[['Connected',29],['Covered but not using',52],['Not covered',19,1]],src:[['GSMA, Unlocking Pakistan\'s Digital Future','https://www.gsma.com/about-us/regions/asia-pacific/wp-content/uploads/2025/07/Unlocking-Pakistan-digital-future-FINAL.pdf']]},
+ a:[['Measure',['Drive tests','Measurement reports','Complaints']],['Detect',['Hole finder','Overshoot & overlap'],1],['Decide',['Tilt optimiser','Safety limits'],1],['Apply',['Remote tilt via OSS','Before / after check']]],
+ w:{t:'desk',h:'Tilt · Cluster 7',l:[['map',[[30,40],[62,55],[45,25]],1]],r:[['h','Recommendation'],['row','Site ISB-0233','Tilt 4° → 6°'],['row','Expected gain','Hole closed'],['bar','Confidence',72],['btn','Apply and monitor']]},
+ d:['Every change has a rollback','Engineers approve, the system proposes','Before and after shown side by side'],
+ sd:['Coverage complaint analysis','Map and recommendation views','Detection and tilt logic','Trial on a cluster','Rollout with approvals'],
+ sk:['RF optimisation','OSS','Python','GIS']},
+{s:'ris',c:'T',t:'Mirror',k:'Reconfigurable intelligent surfaces for rural coverage',
+ i:['Only half of rural Pakistani adults use mobile internet, against 65% in cities, and fewer than half own an internet-ready phone. Hills, walls and distance block signals, and a new tower is too expensive for a small village.','Mirror plans where to place a reconfigurable intelligent surface, a flat panel that steers signals around obstacles, and shows how much coverage it adds aiming for a fraction of a tower\'s cost.'],
+ st:['50%','of rural adults use mobile internet, vs 65% in cities'],
+ ch:{h:'Rural vs urban adults, Pakistan',u:'%',r:[['Rural, use mobile internet',50,1],['Urban, use mobile internet',65],['Rural, own internet phone',46,1],['Urban, own internet phone',62]],src:[['TechJuice, GSMA data','https://www.techjuice.pk/?p=253599']]},
+ a:[['Problem',['Blocked path','Weak rural signal']],['Surface',['Panel placement','Phase configuration'],1],['Control',['Channel estimation','Optimiser']],['Result',['Coverage map','Cost vs new tower']]],
+ w:{t:'desk',h:'Mirror · Village planner',l:[['map',[[20,70],[55,35],[80,60]],1]],r:[['h','Panel P1'],['row','Coverage added','+ 2 villages'],['row','Cost','~1/10 tower'],['bar','Signal at school',68],['btn','Compare with new tower']]},
+ d:['Speaks cost, not just dB','Shows villages and schools, not cells','Side-by-side with the tower option'],
+ sd:['Rural coverage research','Planner screens','Channel and phase models','Simulation of placements','Field trial proposal'],
+ sk:['RIS','Wireless modelling','MATLAB','Python']},
+{s:'beam',c:'T',t:'Focus',k:'Beamforming and interference suppression',
+ i:['Four Pakistani operators serve over 144 million 4G users, and the busiest cells sit side by side in dense cities. When beams spill over, neighbours interfere and everyone\'s speed drops.','Focus shapes beams towards users and steers nulls towards interferers, then shows engineers the gain per user rather than raw antenna weights.'],
+ st:['144M+','4G users across Pakistan\'s four operators, Dec 2025'],
+ ch:{h:'4G subscribers by operator, Dec 2025, millions',u:'M',r:[['Jazz',55.52,1],['Zong',42.35],['Telenor',27.42],['Ufone',19.71]],src:[['Business Recorder, PTA data','https://www.brecorder.com/news/amp/40403134']]},
+ a:[['Antenna',['Massive MIMO array','Channel state']],['Shape',['Beam weights','User grouping'],1],['Suppress',['Interference nulling','Neighbour coordination'],1],['Measure',['SINR','Throughput per user']]],
+ w:{t:'desk',h:'Focus · Cell 3',l:[['map',[[50,50],[25,30],[75,35],[60,75]]],['kpis',[['+4.1 dB','SINR'],['12','users']]]],r:[['h','Interferers'],['row','Neighbour A','Nulled'],['row','Neighbour B','Reduced'],['bar','Cell edge speed',58],['btn','Apply beam set']]},
+ d:['Gain shown per person, not per antenna','Neighbours coordinated, not fought','Safe defaults with expert controls'],
+ sd:['Interference case study','Visual beam and user view','Beam and null algorithms','Simulation and field data','Review with RAN teams'],
+ sk:['MIMO','Signal processing','Python','MATLAB']},
+{s:'rca',c:'T',t:'Ask the Network',k:'Data chat and automatic root cause for bad LTE NSA KPIs',
+ i:['Broadband in Pakistan nearly doubled, from 32.6% of people in 2019 to 64.2% in 2025-26. Every new user adds KPIs to dashboards that take engineers hours to read, and when a 5G NSA KPI turns red the cause can sit in any of a dozen counters.','I designed and built a WhatsApp assistant that lets engineers ask the network a question in plain words, and an engine that walks the root-cause tree for degraded LTE NSA KPIs automatically.'],
+ st:['64.2%','broadband penetration in Pakistan, FY2025-26'],
+ ch:{h:'Broadband penetration, Pakistan',u:'%',r:[['2019',32.6],['FY2025-26',64.2,1]],src:[['Dawn, Economic Survey 2025-26','https://www.dawn.com/news/2007210/economic-survey-2025-26-digital-economy-grows-as-it-sector-posts-gains']]},
+ out:[['~30%','less recurring engineering effort from my automation'],['0','new apps for engineers to learn']],
+ a:[['Ask',['WhatsApp chat','Plain-language query']],['Understand',['Intent parser','KPI dictionary','Retrieval (RAG)'],1],['Diagnose',['NSA KPI rules','Root-cause tree','Parameter checks'],1],['Answer',['Plain reply','Chart + next action']]],
+ w:{t:'phone',h:'Network Assistant',r:'WhatsApp',i:[['chat','me','Why did SgNB add success drop at ISB-0412?'],['chat','ai','Drop started 21:00. Likely cause: X2 link errors to anchor. 3 neighbours affected.'],['chat','me','fix?'],['chat','ai','Check transport on X2 path, then re-run. Ticket draft ready.'],['chips',['Trend','Neighbours','Ticket']]]},
+ d:['Meet engineers in the app they already use','Answer first, evidence one tap away','Only approved data leaves the system'],
+ sd:['Shadowing NOC engineers','Conversation design','Flask APIs, retrieval, RCA rules','Tested on past incidents','In use on the Jazz project'],
+ sk:['Python','Flask','REST APIs','RAG','LTE/5G NSA']},
+{s:'anchor',c:'T',t:'Anchor',k:'Choosing LTE anchor sites for 5G NSA rollout',
+ i:['Pakistan auctioned 5G spectrum for $509.6 million, and in non-standalone 5G every new cell leans on an LTE anchor. Mobile service covers 92% of people but 3G and 4G reach only 81% of the land, so the wrong anchor wastes scarce money.','Anchor scores every LTE site on coverage overlap, capacity headroom, backhaul and 5G-ready users, then ranks the best anchors on a rollout map.'],
+ st:['$509.6M','raised in Pakistan\'s 5G spectrum auction'],
+ ch:{h:'Coverage in Pakistan, FY2025-26',u:'%',r:[['Population covered by mobile',92],['Land covered by 3G/4G',81,1]],src:[['Dawn, Economic Survey 2025-26','https://www.dawn.com/news/2007210/economic-survey-2025-26-digital-economy-grows-as-it-sector-posts-gains']]},
+ a:[['Inputs',['Site inventory','Traffic & users','5G-ready devices']],['Score',['Coverage overlap','Capacity headroom','Backhaul quality'],1],['Rank',['Weighted score','Constraint filter']],['Output',['Anchor list','Rollout map']]],
+ w:{t:'desk',h:'Anchor · Rollout',l:[['map',[[22,40],[40,62],[66,36],[78,70]]]],r:[['h','Top anchors'],['row','LHR-0102','Score 91'],['row','LHR-0377','Score 87'],['row','LHR-0045','Score 84'],['btn','Lock wave 1']]},
+ d:['Weights are visible and editable','Constraints filter before ranking','Map and list stay in sync'],
+ sd:['Rollout planning interviews','Score card and map','Scoring model','Checked against expert picks','Rollout waves'],
+ sk:['Python','Multi-criteria scoring','GIS','5G NSA']},
+{s:'multiplay',c:'T',t:'Fit',k:'Multiplay OSS/BSS data and app recommendations from user behaviour',
+ i:['Pakistan passed 200 million mobile subscriptions in 2025, with over 150 million on 3G and 4G. Yet bundles are sold one-size-fits-all, and many people pay for data they never use while running out of what they need.','Fit joins network data (OSS) with billing data (BSS) and app usage to understand each user\'s real day, then recommends the bundle and apps that fit, with a reason they can read.'],
+ st:['200M','mobile subscriptions in Pakistan, Dec 2025'],
+ ch:{h:'Pakistan mobile subscriptions, Dec 2025, millions',u:'M',r:[['All cellular',200.55],['3G and 4G',150.59,1]],src:[['Profit, PTA data','https://profit.pakistantoday.com.pk/2026/01/20/pakistans-mobile-subscriber-base-tops-200-million-by-end-of-2025-pta-data-shows/']]},
+ a:[['Data',['OSS network KPIs','BSS billing & bundles','App usage']],['Profile',['User segments','Experience score']],['Recommend',['Bundle recommender','Reason generator'],1],['Deliver',['In-app offer','Feedback loop']]],
+ w:{t:'phone',h:'For you',i:[['card','You mostly watch video at night','8 GB of 10 GB used on video'],['card','Night Video bundle','Saves about Rs 300 a month'],['chips',['Why this?','Not now']],['btn','Switch bundle']]},
+ d:['Every offer says why, in one line','Easy to say no','Saves the user money first'],
+ sd:['Usage pattern analysis','Offer cards and reasons','Segmentation and recommender','A/B test design','Iteration on uptake'],
+ sk:['OSS/BSS','Recommender systems','Python','SQL']},
+{s:'sleep',c:'T',t:'Wake',k:'Zero-call and sleeping cell detection',
+ i:['Pakistan added nearly 4 million mobile subscribers in December 2025 alone. A sleeping cell shows no alarm while it silently stops carrying calls, and the people under it lose service without anyone knowing.','Wake learns each cell\'s normal rhythm, flags cells that fall silent when they should be busy, sorts them by how many people are affected, and opens the fix ticket.'],
+ st:['+3.97M','new mobile subscribers in one month, Dec 2025'],
+ ch:{h:'Pakistan mobile subscribers, millions',u:'M',r:[['Jun 2025',197.8],['Sep 2025',196.19],['Nov 2025',196.58],['Dec 2025',200.55,1]],src:[['TechJuice, PTA data','https://www.techjuice.pk/?p=213795'],['TechJuice, Sep 2025','https://www.techjuice.pk/?p=199881']]},
+ a:[['Collect',['Hourly counters','Alarms']],['Detect',['Zero-traffic rule','Baseline anomaly model'],1],['Triage',['Sleeping vs zero-call','Priority by users']],['Fix',['Auto ticket','Remote reset','Verify recovery']]],
+ w:{t:'desk',h:'Wake · Silent cells',l:[['spark'],['kpis',[['7','silent now'],['3','recovered'],['1.8k','users hit']]]],r:[['h','Priority'],['row','KHI-0811 L1800','0 calls · 3 h'],['row','KHI-0254 L2100','0 RRC · 1 h'],['btn','Open ticket and reset']]},
+ d:['Silence is measured against each cell\'s own normal','Ranked by people affected','Recovery is verified, not assumed'],
+ sd:['Incident review','Priority list design','Rules and anomaly model','Back-test on past outages','Live monitoring'],
+ sk:['Anomaly detection','Python','OSS counters']},
+{s:'qos',c:'T',t:'Pulse',k:'Predicting QoS from transport network KPIs',
+ i:['Only 29% of Pakistanis used mobile internet in 2024, and GSMA names poor connectivity experience as one of the reasons. Many bad experiences start in the transport network, in latency, jitter and loss, long before radio KPIs turn red.','Pulse predicts the quality of video and voice from transport KPIs, and warns engineers before users notice.'],
+ st:['29%','of Pakistanis used mobile internet in 2024'],
+ ch:{h:'Pakistanis using mobile internet',u:'%',r:[['2021',22],['2024',29,1]],src:[['GSMA 2022 report','https://www.gsma.com/asia-pacific/wp-content/uploads/2022/11/Making-Digital-Pakistan-a-Reality-report-1.pdf'],['GSMA 2025 report','https://www.gsma.com/about-us/regions/asia-pacific/wp-content/uploads/2025/07/Unlocking-Pakistan-digital-future-FINAL.pdf']]},
+ a:[['Transport',['Latency','Jitter','Packet loss','Utilisation']],['Model',['Feature pipeline','QoS predictor'],1],['Predict',['Video / voice score','Risk window']],['Act',['Early alert','Reroute suggestion']]],
+ w:{t:'desk',h:'Pulse · Transport',l:[['spark'],['kpis',[['38 ms','latency'],['0.4%','loss'],['6 ms','jitter']]]],r:[['h','Predicted QoS'],['bar','Video · fair',58],['bar','Voice · good',81],['card','Risk at 20:00','Link RWP-AGG-3 near capacity'],['btn','Suggest reroute']]},
+ d:['Predict, then explain which KPI drives it','Alert before users feel it','Scores in plain words: good, fair, poor'],
+ sd:['Transport vs QoE analysis','Prediction view','Feature pipeline and model','Validation on live data','Alert tuning'],
+ sk:['ML','Transport KPIs','Python','TCP/IP']},
+{s:'appx',c:'T',t:'Feel',k:'App experience optimisation and degradation finding',
+ i:['Pakistan had 94.1 million social media user identities by October 2026, up from 66.9 million in January 2025. People judge a network by whether WhatsApp calls are clear, videos don\'t buffer and PUBG doesn\'t lag, not by its KPIs.','Feel links packet captures to radio KPIs and scores each app\'s experience, finds where it degrades, and proposes the network change that fixes it.'],
+ st:['94.1M','social media user identities in Pakistan, Oct 2026'],
+ ch:{h:'Social media user identities in Pakistan, millions',u:'M',r:[['Jan 2025',66.9],['Oct 2026',94.1,1]],src:[['DataReportal 2025','https://datareportal.com/reports/digital-2025-pakistan'],['DataReportal 2027','https://datareportal.com/reports/digital-2027-pakistan']]},
+ a:[['Capture',['Wireshark traces','RAN KPIs']],['Link',['Session to cell','STUN / TURN / RTP signatures'],1],['Score',['QoE per app','Degradation finder'],1],['Act',['Parameter change','Before / after QoE']]],
+ w:{t:'desk',h:'Feel · App experience',l:[['kpis',[['4.1','WhatsApp MOS'],['2.3%','video stall'],['68 ms','PUBG RTT']]],['spark']],r:[['h','Worst cells for PUBG'],['row','LHR-0921','RTT 140 ms'],['row','LHR-0310','loss 2.1%'],['btn','Propose fix']]},
+ d:['Scores named after what people feel','One view across apps','Every fix measured before and after'],
+ sd:['Wireshark studies of WhatsApp calls','App score cards','Packet-to-KPI linking','Field validation','Used in optimisation'],
+ sk:['Wireshark','Python','pandas','QoE models']},
+{s:'erp',c:'L',t:'Campus Lake',k:'A university ERP built on a data lake',
+ i:['Pakistan has 278 universities, and university enrolment fell 13% in 2023, from 2.24 million to 1.94 million. Many campuses still run admissions, exams and fees on separate, often paper-based systems, so no one sees a student slipping away until it is too late.','Campus Lake brings every system into one data lake and builds the ERP on top, so a student, a teacher and the registrar all see one truth.'],
+ st:['-13%','fall in university enrolment in Pakistan, 2023'],
+ ch:{h:'University enrolment in Pakistan, millions',u:'M',r:[['2022',2.24],['2023',1.94,1]],src:[['The Friday Times','https://www.thefridaytimes.com/31-Jan-2026/pakistani-universities-climb-global-rankings-amid-hec-reforms-research-gains'],['Daily Sun, Economic Survey 2025-26','https://www.daily-sun.com/world/906584']]},
+ a:[['Sources',['Admissions','Exams','Finance','LMS']],['Lake',['Raw zone','Curated zone','Data catalogue'],1],['Serve',['ERP modules','Analytics']],['People',['Students','Faculty','Registrar']]],
+ w:{t:'desk',h:'Campus Lake · Registrar',l:[['kpis',[['12.4k','students'],['86%','attendance'],['214','at risk']]],['spark']],r:[['h','Students at risk'],['row','BSCS · Sem 3','42'],['row','EE · Sem 5','31'],['btn','Message advisers']]},
+ d:['One record per student across systems','At-risk view built for action','Raw data kept, so new questions stay possible'],
+ sd:['Interviews with registrar and faculty','Role-based dashboards','Lake zones and ERP modules','Data quality checks','Department pilot'],
+ sk:['Data lake','ETL','SQL','Power BI']},
+{s:'dict',c:'L',t:'Discrete',k:'An interactive dictionary for discrete structures',
+ i:['Pakistan\'s universities admitted 603,728 new students in 2023-24, Discrete mathematics is where many first-years stall: the terms are abstract and textbooks rarely show them.','Discrete is a visual dictionary: every term has a plain definition, a drawing that moves, a worked example and a two-minute quiz.'],
+ st:['603,728','new university admissions in Pakistan, 2023-24'],
+ ch:{h:'New university admissions, Pakistan',u:'',r:[['2021-22',555214],['2022-23',578963],['2023-24',603728,1]],src:[['INP WealthPK, Ministry of Education data','https://inp.net.pk/article-detail/inp-wealthpk/private-university-enrollments-jump-16-in-three-years']]},
+ a:[['Content',['Terms','Worked examples','Proof steps']],['Structure',['Topic graph','Prerequisites'],1],['Experience',['Search','Visual explainers','Quiz cards']],['Learn',['Progress','Weak topics']]],
+ w:{t:'phone',h:'Discrete',i:[['h','Bijection'],['t','A pairing where every input has exactly one partner, and no one is left out.'],['img','Animated pairing'],['chips',['Injective','Surjective','Function']],['btn','Quiz me · 2 min']]},
+ d:['Picture before formula','Linked terms make a map, not a list','Short quizzes to build confidence'],
+ sd:['Student pain points','Term page template','Content graph and app','Tests with classmates','Content expansion'],
+ sk:['Web app','Content design','Graph data']},
+{s:'betagram',c:'L',t:'Betagram',k:'3D characters you can chat as',
+ i:['Pakistan had 71.7 million social media identities in early 2024. GSMA lists safety concerns and family restrictions among the barriers that keep many Pakistanis, especially women, from going online freely.','Betagram lets you show up as a 3D character you design yourself, chat in real time and express yourself with animated emotes, without giving up your privacy.'],
+ st:['71.7M','social media user identities in Pakistan, Jan 2024'],
+ ch:{h:'Pakistan online, Jan 2024, millions',u:'M',r:[['Social media identities',71.7,1],['Facebook users',44.5]],src:[['DataReportal 2024','https://datareportal.com/reports/digital-2024-pakistan'],['TechJuice, GSMA 2026','https://www.techjuice.pk/?p=253294']]},
+ a:[['Create',['Avatar builder','3D rig']],['Talk',['Real-time chat','AI persona replies'],1],['Express',['Emotes & animation','Voice or text']],['Safety',['Moderation','Privacy controls']]],
+ w:{t:'phone',h:'Betagram',i:[['img','Your 3D character'],['chat','ai','Hey! Want to join the study room?'],['chat','me','yes, 5 mins'],['chips',['Wave','Laugh','Think']],['btn','Customise character']]},
+ d:['Expression without exposure','Safety controls one tap away','Characters that feel personal, not stock'],
+ sd:['Interviews on online privacy','Character builder and chat','3D rig, chat, AI persona','Tests with friends','Iteration on emotes'],
+ sk:['3D','Real-time chat','Generative AI','Mobile UX']}
+];
+const order=['juno','crime','leaf','rca','appx','green','pcos','tb','signals','traffic','ret','ris','beam','anchor','multiplay','sleep','qos','boat','fashion','erp','dict','betagram'];
+P.sort((a,b)=>order.indexOf(a.s)-order.indexOf(b.s));
+
+let seed=1;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const cover=(p,n)=>{seed=n*7919+13;const c=CATS[p.c][1];let g='';
+ if(p.c==='H'){for(let i=0;i<5;i++)g+=`<circle cx="${280+rnd()*30}" cy="${130}" r="${40+i*34}" fill="none" stroke="${c}" stroke-width="${i?2:14}" opacity="${1-i*.16}"/>`;let d='M0 150';for(let x=0;x<=400;x+=20){const y=x>140&&x<220?150-(x%40?70:-40)*rnd():150+(rnd()-.5)*8;d+=` L${x} ${y}`}g+=`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="3"/>`}
+ if(p.c==='T'){g+=`<path d="M120 250 L140 120 L160 250 M128 200 L152 200 M132 165 L148 165" stroke="var(--ink)" stroke-width="4" fill="none"/>`;for(let i=1;i<6;i++)g+=`<path d="M${140+i*36} ${120-i*30} A ${i*44} ${i*44} 0 0 1 ${140+i*36} ${120+i*30}" fill="none" stroke="${c}" stroke-width="${8-i}" opacity="${1-i*.12}"/>`;for(let i=0;i<7;i++)g+=`<circle cx="${230+rnd()*160}" cy="${30+rnd()*200}" r="6" fill="${c}"/>`}
+ if(p.c==='C'){for(let i=0;i<9;i++){g+=`<rect x="${i*48-10}" y="0" width="14" height="260" fill="var(--ink)" opacity=".08"/>`;g+=`<rect x="0" y="${i*34}" width="400" height="10" fill="var(--ink)" opacity=".08"/>`}for(let i=0;i<14;i++)g+=`<rect x="${rnd()*380}" y="${rnd()*240}" width="${12+rnd()*22}" height="10" rx="4" fill="${i%3?'var(--ink)':c}"/>`;g+=`<circle cx="300" cy="80" r="44" fill="${c}"/><circle cx="300" cy="80" r="16" fill="var(--paper)"/>`}
+ if(p.c==='E'){for(let i=0;i<4;i++)g+=`<path d="M0 ${180+i*20} Q 100 ${150+i*20} 200 ${180+i*20} T 400 ${180+i*20}" fill="none" stroke="${c}" stroke-width="5" opacity="${.9-i*.2}"/>`;g+=`<path d="M200 40 C 280 40 320 110 290 170 C 230 180 170 150 170 100 C 170 70 180 50 200 40 Z" fill="${c}"/><path d="M190 175 C 215 130 240 95 275 60" stroke="var(--paper)" stroke-width="4" fill="none"/>`;g+=`<circle cx="80" cy="60" r="26" fill="var(--ink)" opacity=".85"/>`}
+ if(p.c==='L'){const pts=[];for(let i=0;i<9;i++)pts.push([40+rnd()*320,30+rnd()*200]);pts.forEach((a,i)=>pts.slice(i+1).forEach(b=>{if(Math.hypot(a[0]-b[0],a[1]-b[1])<150)g+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--ink)" stroke-width="2" opacity=".5"/>`}));pts.forEach((a,i)=>g+=`<circle cx="${a[0]}" cy="${a[1]}" r="${i%3?9:16}" fill="${i%3?'var(--ink)':c}"/>`)}
+ return `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}</svg>`};
+
+const fmt=v=>v>=1000?v.toLocaleString('en-US'):String(v);
+const chart=(p)=>{const m=Math.max(...p.ch.r.map(r=>r[1]));return `<div class="chart"><h4>${p.ch.h}</h4>${p.ch.r.map(r=>`<div class="cr${r[2]?' hl':''}"><span>${r[0]}</span><div class="tr"><i style="width:${(r[1]/m*100).toFixed(1)}%"></i></div><span class="v">${p.ch.u==='$bn'?'$'+r[1]+'bn':fmt(r[1])+(p.ch.u==='%'?'%':p.ch.u==='M'?'M':'')}</span></div>`).join('')}<div class="src">Sources: ${p.ch.src.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(' · ')}</div></div>`};
+
+const X={
+juno:{er:['User|*user_id uuid|language text|district text|consent_at ts','CheckIn|*checkin_id uuid|user_id>User|answers json|epds_score int|created_at ts','Cycle|*cycle_id uuid|user_id>User|start_date date|length_days int|flags text[]','Referral|*referral_id uuid|user_id>User|lhw_name text|status enum|due_at ts'],
+ sq:[['Woman','Juno app','Chat engine','Risk rules','Health worker'],[[0,1,'Speaks in Urdu'],[1,2,'Speech to text + intent'],[2,1,'Next gentle question'],[1,3,'Answers to score'],[3,1,'Follow-up needed'],[1,4,'Referral + reminder'],[4,0,'Home visit']]],
+ api:[['POST','/v1/checkins','Save a check-in and return the next prompt'],['GET','/v1/users/{id}/cycle','Cycle history and flags'],['POST','/v1/referrals','Create referral to a health worker'],['GET','/v1/prompts?lang=ur','Localised question set']],
+ w2:{t:'phone',h:'My cycle',r:'March',i:[['cal',[3,4,5,6,7]],['card','Cycle 38 days','Longer than your usual 29'],['row','Next expected','Apr 9'],['toggle','Remind me privately',1],['btn','Talk to a health worker']]},n:[0,3,5]},
+pcos:{er:['Profile|*user_id uuid|age int|height_cm int|weight_kg num','CycleLog|*log_id uuid|user_id>Profile|start_date date|length_days int','Symptom|*symptom_id uuid|user_id>Profile|type enum|severity int|logged_on date','Screening|*screen_id uuid|user_id>Profile|risk_score num|criteria_met text[]|created_at ts'],
+ sq:[['Girl','App','Screener','Report'],[[0,1,'Logs cycle and symptoms'],[1,2,'Weekly risk check'],[2,1,'Risk + criteria met'],[1,0,'Gentle result'],[0,1,'Make doctor summary'],[1,3,'Build summary PDF'],[3,0,'Share with doctor']]],
+ api:[['POST','/v1/cycles','Log a cycle start'],['POST','/v1/symptoms','Log symptoms with severity'],['GET','/v1/screening','Latest risk and criteria'],['GET','/v1/summary.pdf','Doctor-ready summary']],
+ w2:{t:'phone',h:'Today',i:[['h','How are you feeling?'],['chips',['Acne','Hair growth','Weight gain','Low mood','Tired']],['slider','Severity',60],['search','Add a note'],['btn','Save to my log']]},n:[1,2,4]},
+tb:{er:['Patient|*patient_id uuid|age int|sex enum|diabetic bool|smoker bool','Xray|*xray_id uuid|patient_id>Patient|image_uri text|taken_at ts','Prediction|*pred_id uuid|xray_id>Xray|tb_prob num|heatmap_uri text|model_ver text','Referral|*referral_id uuid|patient_id>Patient|test enum|result enum|status enum'],
+ sq:[['Clinic','TB Lens','X-ray model','Lab'],[[0,1,'Register + symptoms'],[0,1,'Upload chest X-ray'],[1,2,'Infer TB probability'],[2,1,'Probability + heat map'],[1,0,'Refer for GeneXpert'],[0,3,'Sputum sample'],[3,1,'Result to treatment plan']]],
+ api:[['POST','/v1/patients','Register patient and risk factors'],['POST','/v1/xrays','Upload X-ray, start inference'],['GET','/v1/predictions/{id}','Probability and heat map'],['POST','/v1/referrals','Refer for confirmatory test']],
+ w2:{t:'desk',h:'TB Lens · Treatment follow-up',l:[['table',['Patient','Day','Doses'],[['M, 64','23/180','On track'],['M, 71','41/180','2 missed'],['M, 66','9/180','On track']]]],r:[['h','Alerts'],['card','2 missed doses','Call patient today'],['btn','Send SMS reminder']]},n:[0,4,7]},
+crime:{er:['Camera|*camera_id text|location geo|stream_url text|status enum','Detection|*det_id uuid|camera_id>Camera|frame_ts ts|class enum|bbox json|conf num','Event|*event_id uuid|camera_id>Camera|type enum|score num|clip_uri text','Alert|*alert_id uuid|event_id>Event|priority enum|operator text|resolved_at ts'],
+ sq:[['Camera','Frame sampler','YOLO','LSTM','Operator'],[[0,1,'RTSP stream'],[1,2,'Frames at 5 fps'],[2,3,'Objects + boxes'],[3,3,'Read 32-frame window'],[3,4,'Event: possible collision'],[4,0,'Review clip'],[4,4,'Dispatch or dismiss']]],
+ api:[['GET','/v1/cameras','Cameras and health'],['GET','/v1/events?since=','New events with clips'],['PATCH','/v1/alerts/{id}','Acknowledge, dispatch or dismiss'],['GET','/v1/clips/{id}','Evidence clip']],
+ w2:{t:'desk',h:'Watchful · Incident review',l:[['img','Clip · 00:12 before to 00:08 after'],['timeline']],r:[['row','Type','Collision'],['row','Score','0.88'],['row','Camera','4 · GT Road'],['toggle','Notify Rescue 1122',1],['btn','Dispatch']]},n:[0,4,7]},
+signals:{er:['Junction|*junction_id text|location geo|phase_plan json','Lane|*lane_id text|junction_id>Junction|direction enum|capacity int','Count|*count_id uuid|lane_id>Lane|ts ts|vehicles int|queue_m num','Plan|*plan_id uuid|junction_id>Junction|green_s json|reason enum|applied_at ts'],
+ sq:[['Camera','Counter','Optimiser','Controller','City dashboard'],[[0,1,'Lane video'],[1,2,'Density per lane / 10 s'],[2,2,'Re-split green time'],[2,3,'New phase plan'],[3,4,'Status + queue'],[4,3,'Ambulance override']]],
+ api:[['GET','/v1/junctions/{id}/density','Live density per lane'],['POST','/v1/junctions/{id}/plan','Push phase plan'],['POST','/v1/override','Emergency green corridor'],['GET','/v1/reports/delay','Average delay saved']],
+ w2:{t:'desk',h:'Green Wave · City',l:[['map',[[15,25],[35,55],[55,30],[75,60],[85,25]]]],r:[['h','Corridors'],['row','Murree Rd','Flowing'],['row','Jinnah Ave','Heavy'],['row','Expressway','Medium'],['btn','Create green corridor']]},n:[0,4,7]},
+leaf:{er:['Farmer|*farmer_id uuid|language text|district text','Field|*field_id uuid|farmer_id>Farmer|crop enum|location geo','Scan|*scan_id uuid|field_id>Field|image_uri text|taken_at ts','Diagnosis|*diag_id uuid|scan_id>Scan|disease enum|confidence num|advice_id text'],
+ sq:[['Farmer','App','ResNet','Advice'],[[0,1,'Photo of one leaf'],[1,1,'Crop, resize, normalise'],[1,2,'Classify (on device)'],[2,1,'Disease + confidence'],[1,3,'Look up treatment'],[3,0,'What to do today'],[0,1,'Save to field log']]],
+ api:[['POST','/v1/scans','Upload scan when online'],['GET','/v1/diseases/{id}/advice','Treatment advice by language'],['GET','/v1/fields/{id}/log','Field history'],['POST','/v1/feedback','Farmer confirms or corrects']],
+ w2:{t:'phone',h:'My field',i:[['h','Tomato · North plot'],['table',['Date','Result'],[['Mar 2','Healthy'],['Mar 9','Early blight'],['Mar 16','Late blight']]],['card','Spreading','Check neighbouring plants'],['btn','Scan again']]},n:[0,2,4]},
+green:{er:['Citizen|*citizen_id uuid|wallet_addr text|city text','Action|*action_id uuid|citizen_id>Citizen|type enum|geo geo|photo_uri text','Verification|*ver_id uuid|action_id>Action|verifier text|status enum','Token|*tx_hash text|citizen_id>Citizen|amount int|minted_at ts'],
+ sq:[['Citizen','App','Verifier','Smart contract','Impact map'],[[0,1,'Photo + GPS of tree'],[1,2,'Review evidence'],[2,3,'Approve action'],[3,3,'Mint 20 tokens'],[3,1,'Tx hash'],[1,4,'Add point to map'],[4,0,'See community impact']]],
+ api:[['POST','/v1/actions','Submit a green action'],['PATCH','/v1/actions/{id}/verify','Approve or reject'],['GET','/v1/wallet/{addr}','Balance and history'],['GET','/v1/impact?city=','Map points and totals']],
+ w2:{t:'phone',h:'Wallet',i:[['kpis',[['240','tokens'],['3','pending']]],['table',['Action','Tokens'],[['Tree','+20'],['Solar','+50'],['Recycling','+5']]],['btn','Redeem rewards']]},n:[1,2,3]},
+boat:{er:['Boat|*boat_id text|owner text|battery_kwh num','Trip|*trip_id uuid|boat_id>Boat|start_ts ts|end_ts ts|km num','Telemetry|*tel_id uuid|boat_id>Boat|ts ts|soc num|solar_w num|motor_w num','Charge|*charge_id uuid|boat_id>Boat|source enum|kwh num|ts ts'],
+ sq:[['Solar panel','BMS','Motor controller','Skipper app'],[[0,1,'Charge current'],[1,2,'Allowed power'],[2,1,'Draw + temperature'],[1,3,'State of charge'],[3,3,'Range from speed'],[3,2,'Eco mode cap']]],
+ api:[['GET','/v1/boats/{id}/live','Charge, solar, motor'],['POST','/v1/trips','Start trip'],['GET','/v1/trips/{id}','Trip summary'],['PUT','/v1/boats/{id}/mode','Eco or normal']],
+ w2:{t:'phone',h:'Trip summary',i:[['kpis',[['12.4 km','distance'],['0 L','diesel']]],['spark'],['row','Solar share','61%'],['row','Saved vs diesel','Rs 1,850'],['btn','Share trip']]},n:[0,1,3]},
+fashion:{er:['User|*user_id uuid|style_tags text[]|size text','Garment|*garment_id uuid|user_id>User|type enum|colour text|photo_uri text|wears int','Outfit|*outfit_id uuid|user_id>User|garment_ids uuid[]|occasion enum','Repair|*repair_id uuid|garment_id>Garment|tailor text|status enum'],
+ sq:[['User','App','Vision model','Outfit AI','Tailor'],[[0,1,'Photo of wardrobe'],[1,2,'Detect garments'],[2,1,'Tagged items'],[1,3,'Outfits for Eid'],[3,0,'3 looks from what you own'],[0,4,'Repair torn kurta']]],
+ api:[['POST','/v1/garments','Add garment from photo'],['GET','/v1/outfits?occasion=','Generated outfits'],['POST','/v1/repairs','Book a tailor'],['GET','/v1/impact','Wears and waste avoided']],
+ w2:{t:'phone',h:'My wardrobe',i:[['search','Search wardrobe'],['grid'],['row','Least worn','Blue kurta · 1x'],['btn','Style this piece']]},n:[1,2,3]},
+traffic:{er:['Cell|*cell_id text|site_id text|band enum|geo geo','KPI|*cell_id>Cell|hour ts|traffic_gb num|prb_util num|users int','Forecast|*fc_id uuid|cell_id>Cell|horizon enum|traffic_gb num|p90 num','Hotspot|*hs_id uuid|cell_id>Cell|suppressed_pct num|rank int'],
+ sq:[['OSS','ETL','Forecaster','Suppression model','Planner'],[[0,1,'Hourly counters'],[1,2,'Clean features'],[2,3,'Expected demand'],[1,3,'Congestion flags'],[3,4,'Hidden demand per cell'],[4,4,'Rank expansion list']]],
+ api:[['GET','/v1/forecast?cell=&h=','Traffic forecast with bands'],['GET','/v1/hotspots?top=50','Ranked suppressed demand'],['POST','/v1/scenarios','What-if capacity add'],['GET','/v1/export.csv','Planning export']],
+ w2:{t:'desk',h:'Demand Radar · Cell ISB-0412',l:[['spark'],['table',['Week','Seen','Forecast'],[['W10','8.1 TB','8.4 TB'],['W11','8.0 TB','11.1 TB'],['W12','8.2 TB','11.6 TB']]]],r:[['h','Suppressed demand'],['bar','Hidden traffic',38],['btn','Add carrier: what if?']]},n:[0,2,4]},
+ret:{er:['Site|*site_id text|geo geo|height_m num','Antenna|*antenna_id text|site_id>Site|azimuth int|tilt_deg num','Measurement|*meas_id uuid|antenna_id>Antenna|rsrp num|sinr num|geo geo','TiltChange|*change_id uuid|antenna_id>Antenna|from_deg num|to_deg num|approved_by text'],
+ sq:[['Measurements','Detector','Optimiser','Engineer','OSS'],[[0,1,'RSRP / SINR grid'],[1,2,'Holes + overshoot'],[2,3,'Proposed tilt 4 to 6'],[3,4,'Approve'],[4,4,'Apply RET'],[0,2,'After check']]],
+ api:[['GET','/v1/holes?cluster=','Detected coverage holes'],['POST','/v1/proposals','Generate tilt proposal'],['POST','/v1/proposals/{id}/apply','Apply via OSS'],['POST','/v1/proposals/{id}/rollback','Undo change']],
+ w2:{t:'desk',h:'Tilt · Before / after',l:[['map',[[30,40],[62,55]],1],['map',[[30,40],[62,55]]]],r:[['row','Hole area','2.1 km² → 0'],['row','Overshoot','-34%'],['btn','Keep change']]},n:[0,1,4]},
+ris:{er:['Village|*village_id text|geo geo|population int','Panel|*panel_id uuid|village_id>Village|geo geo|elements int','Config|*config_id uuid|panel_id>Panel|phases blob|updated_at ts','Coverage|*cov_id uuid|village_id>Village|rsrp_before num|rsrp_after num'],
+ sq:[['Tower','RIS panel','Controller','Village phone'],[[0,1,'Signal hits panel'],[3,2,'Channel feedback'],[2,1,'New phase profile'],[1,3,'Reflected beam'],[3,2,'Quality report']]],
+ api:[['POST','/v1/plans','Candidate panel spots'],['GET','/v1/plans/{id}/coverage','Simulated coverage'],['PUT','/v1/panels/{id}/config','Push phase profile'],['GET','/v1/compare?plan=','Panel vs new tower cost']],
+ w2:{t:'desk',h:'Mirror · Compare',l:[['table',['Option','Villages','Cost'],[['RIS panel','+2','low'],['New tower','+3','high'],['Repeater','+1','medium']]]],r:[['h','Recommended'],['card','RIS panel P1','Best coverage per rupee'],['btn','Export proposal']]},n:[0,1,4]},
+beam:{er:['Cell|*cell_id text|antennas int|band enum','User|*ue_id text|cell_id>Cell|csi blob|sinr num','Beam|*beam_id int|cell_id>Cell|weights blob|users text[]','Interferer|*int_id text|cell_id>Cell|power_dbm num|null_depth num'],
+ sq:[['Phone','Antenna array','Beam engine','Neighbour cell'],[[0,1,'Sounding reference'],[1,2,'Channel estimate'],[2,2,'Group users, compute weights'],[2,3,'Coordinate nulls'],[2,1,'Beam weights'],[1,0,'Focused signal']]],
+ api:[['GET','/v1/cells/{id}/beams','Current beam set'],['POST','/v1/cells/{id}/beams','Compute and apply'],['GET','/v1/cells/{id}/interference','Interferer list'],['GET','/v1/kpi?cell=','SINR and throughput']],
+ w2:{t:'desk',h:'Focus · Per-user gain',l:[['table',['User','SINR before','After'],[['UE 3','4 dB','9 dB'],['UE 7','1 dB','6 dB'],['UE 9','7 dB','10 dB']]]],r:[['h','Cell edge'],['bar','Edge throughput',64],['btn','Roll back']]},n:[0,1,4]},
+rca:{er:['Engineer|*eng_id text|whatsapp text|role enum','Query|*query_id uuid|eng_id>Engineer|text text|intent enum|ts ts','KpiSnapshot|*snap_id uuid|cell_id text|kpi enum|value num|ts ts','RcaResult|*rca_id uuid|query_id>Query|root_cause text|evidence json|action text'],
+ sq:[['Engineer','WhatsApp','Flask API','RAG + KPI store','RCA engine'],[[0,1,'Why did SgNB add drop?'],[1,2,'Webhook'],[2,3,'Retrieve KPIs + docs'],[3,4,'Counters for NSA tree'],[4,2,'Root cause + evidence'],[2,1,'Plain answer + chart'],[1,0,'Reply in seconds']]],
+ api:[['POST','/v1/webhook/whatsapp','Incoming message'],['GET','/v1/kpi?cell=&kpi=','Approved KPI values'],['POST','/v1/rca','Run root-cause tree'],['POST','/v1/tickets','Draft ticket']],
+ w2:{t:'phone',h:'Root cause',i:[['h','SgNB addition success · ISB-0412'],['spark'],['tree'],['btn','Create ticket']]},n:[0,2,4]},
+anchor:{er:['Site|*site_id text|geo geo|bands text[]|backhaul enum','Demand|*site_id>Site|users int|nr_capable_pct num|traffic_gb num','Score|*site_id>Site|coverage num|capacity num|backhaul num|total num','Wave|*wave_id int|site_ids text[]|start_date date'],
+ sq:[['Inventory','Scorer','Planner','Rollout'],[[0,1,'Sites + bands'],[1,1,'Weighted scoring'],[1,2,'Ranked anchors'],[2,1,'Adjust weights'],[2,3,'Lock wave 1']]],
+ api:[['GET','/v1/sites?city=','Sites with attributes'],['POST','/v1/score','Score with weights'],['GET','/v1/anchors?top=','Ranked anchors'],['POST','/v1/waves','Lock a rollout wave']],
+ w2:{t:'desk',h:'Anchor · Weights',l:[['slider','Coverage overlap',40],['slider','Capacity headroom',30],['slider','Backhaul quality',20],['slider','5G-ready users',10]],r:[['h','Result'],['row','Top 20 changed','3 sites'],['btn','Re-rank']]},n:[0,1,5]},
+multiplay:{er:['Subscriber|*msisdn text|segment enum|tenure_m int','Usage|*msisdn>Subscriber|day date|app enum|mb num','Billing|*bill_id uuid|msisdn>Subscriber|bundle text|spend_rs num','Offer|*offer_id uuid|msisdn>Subscriber|bundle text|reason text|accepted bool'],
+ sq:[['OSS','BSS','Feature store','Recommender','Subscriber'],[[0,2,'Experience per app'],[1,2,'Bundles + spend'],[2,3,'User day profile'],[3,3,'Rank bundles + reason'],[3,4,'In-app offer'],[4,3,'Accept / not now']]],
+ api:[['GET','/v1/profile/{msisdn}','Usage profile'],['GET','/v1/offers/{msisdn}','Ranked offers with reasons'],['POST','/v1/offers/{id}/response','Accept or decline'],['GET','/v1/uplift','A/B results']],
+ w2:{t:'phone',h:'Your week',i:[['bar','Video · night',72],['bar','WhatsApp · all day',40],['bar','Gaming · weekend',22],['card','Why this offer?','You use 72% of data on video after 10 pm'],['btn','Got it']]},n:[0,3,4]},
+sleep:{er:['Cell|*cell_id text|site_id text|band enum','Counter|*cell_id>Cell|hour ts|calls int|rrc_conn int|traffic_mb num','Baseline|*cell_id>Cell|hour_of_week int|expected num|sigma num','Incident|*inc_id uuid|cell_id>Cell|type enum|users_hit int|resolved_at ts'],
+ sq:[['Counters','Detector','Triage','NOC','Cell'],[[0,1,'Hourly values'],[1,1,'Compare with baseline'],[1,2,'Silent cell'],[2,3,'Ticket, users affected'],[3,4,'Remote reset'],[4,1,'Traffic back?']]],
+ api:[['GET','/v1/silent','Current silent cells'],['GET','/v1/baseline/{cell}','Expected traffic by hour'],['POST','/v1/incidents/{id}/reset','Remote reset'],['GET','/v1/incidents/{id}','Recovery check']],
+ w2:{t:'desk',h:'Wake · Cell KHI-0811',l:[['spark'],['row','Expected now','420 calls'],['row','Actual','0 calls']],r:[['h','Steps'],['toggle','Reset done',1],['toggle','Traffic recovered',0],['btn','Escalate to field team']]},n:[0,2,5]},
+qos:{er:['Link|*link_id text|a_end text|b_end text|capacity_mbps int','LinkKPI|*link_id>Link|ts ts|latency_ms num|jitter_ms num|loss_pct num','Prediction|*pred_id uuid|link_id>Link|service enum|qos_score num|risk_at ts','Action|*action_id uuid|pred_id>Prediction|type enum|status enum'],
+ sq:[['Transport probes','Pipeline','QoS model','Engineer'],[[0,1,'Latency, jitter, loss'],[1,2,'Features / 5 min'],[2,2,'Predict video + voice QoS'],[2,3,'Risk at 20:00'],[3,1,'Reroute applied'],[1,2,'Score improves']]],
+ api:[['GET','/v1/links/{id}/kpi','Transport KPIs'],['GET','/v1/predictions?risk=high','Links at risk'],['GET','/v1/explain/{pred}','Top drivers'],['POST','/v1/actions','Log reroute']],
+ w2:{t:'desk',h:'Pulse · Why this score',l:[['bar','Jitter drives 48%',48],['bar','Utilisation 31%',31],['bar','Loss 21%',21]],r:[['h','Advice'],['card','Reroute 30%','via RWP-AGG-5 before 19:30'],['btn','Accept']]},n:[0,3,4]},
+appx:{er:['Session|*session_id uuid|app enum|cell_id text|start_ts ts','Packet|*session_id>Session|ts ts|proto enum|rtt_ms num|loss num','RanKPI|*cell_id text|ts ts|sinr num|prb_util num','QoE|*session_id>Session|score num|issue enum'],
+ sq:[['Phone','Wireshark capture','Linker','QoE model','Optimiser'],[[0,1,'STUN / TURN / RTP'],[1,2,'Sessions'],[2,2,'Join with cell KPIs'],[2,3,'Features per app'],[3,4,'Degraded cells'],[4,0,'Parameter fix, retest']]],
+ api:[['POST','/v1/captures','Upload pcap'],['GET','/v1/qoe?app=&cell=','QoE by app and cell'],['GET','/v1/degradations','Worst cells and causes'],['POST','/v1/changes','Log fix and compare']],
+ w2:{t:'desk',h:'Feel · WhatsApp call trace',l:[['ladder']],r:[['row','Path','TURN relay'],['row','RTP loss','2.4%'],['card','Cause','Uplink interference on L1800'],['btn','Open optimisation']]},n:[0,2,4]},
+erp:{er:['Student|*student_id text|program text|cohort int|cgpa num','Enrollment|*enr_id uuid|student_id>Student|course_id text|term text|grade text','Fee|*fee_id uuid|student_id>Student|amount_rs num|status enum','Attendance|*att_id uuid|student_id>Student|course_id text|pct num'],
+ sq:[['Source systems','Ingest','Data lake','ERP / BI','Adviser'],[[0,1,'Nightly + live feeds'],[1,2,'Raw zone'],[2,2,'Curate + catalogue'],[2,3,'One student record'],[3,4,'At-risk alert'],[4,3,'Note + follow-up']]],
+ api:[['GET','/v1/students/{id}','Unified student record'],['GET','/v1/risk?program=','At-risk list'],['POST','/v1/notes','Adviser note'],['GET','/v1/reports/{name}','Report export']],
+ w2:{t:'phone',h:'Student app',i:[['kpis',[['3.41','CGPA'],['91%','attendance']]],['row','Fee due','Mar 30'],['row','Next exam','Data Structures · Apr 4'],['btn','Pay fee']]},n:[0,1,3]},
+dict:{er:['Term|*term_id text|title text|definition text|topic text','Example|*ex_id uuid|term_id>Term|body md|level enum','Link|*from_id>Term|to_id text|relation enum','Progress|*user_id text|term_id>Term|mastery num|last_seen ts'],
+ sq:[['Student','App','Search','Quiz engine'],[[0,1,'Search: bijection'],[1,2,'Fuzzy match'],[2,1,'Term + related'],[1,0,'Animated explainer'],[0,3,'Quiz me'],[3,1,'Mastery update']]],
+ api:[['GET','/v1/terms?q=','Search terms'],['GET','/v1/terms/{id}','Term with examples'],['GET','/v1/graph/{id}','Related terms'],['POST','/v1/quiz/{id}','Submit answers']],
+ w2:{t:'phone',h:'Topic map',i:[['graph'],['row','Mastered','14 of 40'],['btn','Continue: Functions']]},n:[0,1,2]},
+betagram:{er:['User|*user_id uuid|handle text|privacy enum','Avatar|*avatar_id uuid|user_id>User|rig json|style text','Room|*room_id uuid|name text|members uuid[]','Message|*msg_id uuid|room_id>Room|user_id>User|body text|emote enum'],
+ sq:[['User','App','Realtime server','AI persona','Moderation'],[[0,1,'Type + emote'],[1,4,'Safety check'],[4,2,'Allowed'],[2,1,'Broadcast to room'],[1,3,'Persona reply'],[3,1,'Animated response']]],
+ api:[['POST','/v1/avatars','Save character'],['WS','/v1/rooms/{id}','Real-time room'],['POST','/v1/reports','Report a user'],['PUT','/v1/privacy','Privacy settings']],
+ w2:{t:'phone',h:'Build your character',i:[['img','3D preview'],['chips',['Hair','Eyes','Hijab','Glasses','Outfit']],['slider','Height',55],['btn','Save character']]},n:[0,1,3]}
+};
+
+const spark=()=>{let d='M0 50',x=0;for(;x<=300;x+=20)d+=` L${x} ${18+rnd()*38}`;return `<div class="w-spark"><svg viewBox="0 0 300 70" preserveAspectRatio="none"><path d="${d} L300 70 L0 70Z" fill="var(--c)" opacity=".12"/><path d="${d}" fill="none" stroke="var(--c)" stroke-width="2.5"/></svg></div>`};
+const el=e=>{const[k,a,b]=e;switch(k){
+ case 'h':return `<div class="w-h">${a}</div>`;case 't':return `<div class="w-t">${a}</div>`;
+ case 'card':return `<div class="w-card"><b>${a}</b>${b?`<span class="w-t">${b}</span>`:''}</div>`;
+ case 'bar':return `<div class="w-bar"><span>${a}</span><div><i style="width:${b}%"></i></div></div>`;
+ case 'chips':return `<div class="w-chips">${a.map((x,i)=>`<span${i===0?' class="on"':''}>${x}</span>`).join('')}</div>`;
+ case 'btn':return `<div class="w-btn">${a}</div>`;case 'img':return `<div class="w-img">${a}</div>`;
+ case 'chat':return `<div class="w-chat${a==='me'?' me':''}">${b}</div>`;
+ case 'row':return `<div class="w-row"><span>${a}</span><b>${b}</b></div>`;
+ case 'map':return `<div class="w-map">${a.map(([x,y])=>`<i style="left:${x}%;top:${y}%"></i>`).join('')}${b?`<i class="o" style="left:${a[0][0]+6}%;top:${a[0][1]-8}%"></i>`:''}</div>`;
+ case 'spark':return spark();
+ case 'kpis':return `<div class="w-kpis">${a.map(([v,l])=>`<div><b>${v}</b><span class="w-t">${l}</span></div>`).join('')}</div>`;
+ case 'cal':return `<div class="w-cal">${['M','T','W','T','F','S','S'].map(d=>`<em>${d}</em>`).join('')}${Array.from({length:28},(_,i)=>`<i class="${a.includes(i)?'on':''}${i===17?' now':''}">${i+1}</i>`).join('')}</div>`;
+ case 'toggle':return `<div class="w-row"><span>${a}</span><span class="w-tg${b?' on':''}"><i></i></span></div>`;
+ case 'slider':return `<div class="w-bar"><span>${a}</span><div class="w-sl"><i style="width:${b}%"></i><u style="left:${b}%"></u></div></div>`;
+ case 'search':return `<div class="w-search">⌕ ${a}</div>`;
+ case 'table':return `<table class="w-table"><tr>${a.map(h=>`<th>${h}</th>`).join('')}</tr>${b.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+ case 'grid':return `<div class="w-grid">${Array.from({length:6},(_,i)=>`<i>${['Kurta','Denim','Shawl','Shirt','Dupatta','Jacket'][i]}</i>`).join('')}</div>`;
+ case 'timeline':return `<div class="w-tl">${Array.from({length:12},(_,i)=>`<i style="height:${20+rnd()*70}%"${i===8?' class="on"':''}></i>`).join('')}</div>`;
+ case 'tree':return `<div class="w-tree"><b>SgNB add success ↓</b><div><span>Radio</span><span class="on">X2 / transport</span><span>Core</span></div><div><span class="on">X2 link errors</span><span>Anchor overload</span></div></div>`;
+ case 'ladder':return `<div class="w-ladder">${['STUN binding','Allocate relay','Offer / answer','RTP voice','RTP voice'].map((m,i)=>`<div class="${i>2?'on ':''}${i%2?'r':''}"><span>${m}</span></div>`).join('')}</div>`;
+ case 'graph':return `<div class="w-map w-gr"><svg viewBox="0 0 200 120"><g stroke="var(--ink)" stroke-width="1.5" opacity=".5"><line x1="30" y1="30" x2="90" y2="60"/><line x1="90" y1="60" x2="160" y2="30"/><line x1="90" y1="60" x2="150" y2="95"/><line x1="30" y1="30" x2="40" y2="95"/></g><g fill="var(--c)"><circle cx="90" cy="60" r="10"/></g><g fill="var(--ink)"><circle cx="30" cy="30" r="6"/><circle cx="160" cy="30" r="6"/><circle cx="150" cy="95" r="6"/><circle cx="40" cy="95" r="6"/></g></svg></div>`;}return ''};
+const mark=(h,i,m)=>{const k=m?m.indexOf(i):-1;return k<0?h:`<div class="mk" data-n="${k+1}">${h}</div>`};
+const wire=(w,m)=>{if(w.t==='phone')return `<div class="ph"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="tt"><span>${w.h}</span><span class="w-t">${w.r||''}</span></div><div class="bd">${w.i.map((e,i)=>mark(el(e),i,m)).join('')}</div><div class="tabs"><i class="on">Home</i><i>Log</i><i>Help</i><i>Me</i></div></div>`;
+ const all=[...w.l,...w.r];let j=0;const col=a=>a.map(e=>mark(el(e),j++,m)).join('');
+ return `<div class="dk"><div class="chrome"><i></i><i></i><i></i><span>${w.h.split(' · ')[0].toLowerCase().replace(/\s/g,'')}.app</span></div><div class="dkb"><div class="side"><b>●</b><i class="on">Overview</i><i>Alerts</i><i>Reports</i><i>Settings</i></div><div><div class="tt"><span>${w.h}</span><span class="w-t">Live</span></div><div class="cols"><div class="col">${col(w.l)}</div><div class="col">${col(w.r)}</div></div></div></div></div>`};
+const arch=p=>`<div class="arch">${p.a.map(([h,ns,k])=>`<div class="layer"><h5>${h}</h5>${ns.map(n=>`<div class="n${k?' k':''}">${n}</div>`).join('')}</div>`).join('')}</div>`;
+
+const erd=list=>{const E=list.map(s=>{const[n,...f]=s.split('|');return{n,f:f.map(x=>{const pk=x[0]==='*';x=x.replace('*','');const[nm,ty]=x.split(' ');const fk=nm.includes('>')?nm.split('>')[1]:null;return{nm:nm.split('>')[0],ty:ty||(fk?'fk':''),pk,fk}})}});
+ const W=300,RH=24,HH=34,G=100,X=[30,30+W+G];const H=e=>HH+e.f.length*RH;
+ const r1=Math.max(...E.slice(0,2).map(H));E.forEach((e,i)=>{e.x=X[i%2];e.y=i<2?20:20+r1+60});
+ const VH=20+r1+60+Math.max(0,...E.slice(2).map(H))+30;
+ let s='',lines='';E.forEach(e=>{s+=`<g><rect x="${e.x}" y="${e.y}" width="${W}" height="${H(e)}" rx="10" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><path d="M${e.x} ${e.y+10} a10 10 0 0 1 10 -10 h${W-20} a10 10 0 0 1 10 10 v${HH-10} h-${W} z" fill="var(--c)"/><text x="${e.x+14}" y="${e.y+22}" class="eh">${e.n}</text>`;
+  e.f.forEach((f,k)=>{const y=e.y+HH+k*RH;s+=`${k?`<line x1="${e.x}" x2="${e.x+W}" y1="${y}" y2="${y}" stroke="var(--rule)"/>`:''}<text x="${e.x+14}" y="${y+16}" class="ef">${f.nm}</text><text x="${e.x+W-12}" y="${y+16}" text-anchor="end" class="et">${f.fk?'FK → '+f.fk:f.ty}${f.pk?' · PK':''}</text>`;
+   if(f.fk){const t=E.find(z=>z.n===f.fk);if(t&&t!==e){const fy=y+RH/2;const sameCol=t.x===e.x;const out=sameCol?(e.x===X[0]?e.x:e.x+W):(t.x>e.x?e.x+W:e.x);const dir=out===e.x?-1:1;const tx=sameCol?out:(t.x>e.x?t.x:t.x+W);const ty=t.y+HH/2;const mx=sameCol?out+dir*36:(out+tx)/2;
+    lines+=`<path d="M${out} ${fy} H${mx} V${ty} H${tx}" fill="none" stroke="var(--c)" stroke-width="2"/><path d="M${out+dir*12} ${fy} L${out} ${fy-7} M${out+dir*12} ${fy} L${out} ${fy+7}" stroke="var(--c)" stroke-width="2"/><line x1="${tx-(sameCol?dir:(t.x>e.x?1:-1))*10}" x2="${tx-(sameCol?dir:(t.x>e.x?1:-1))*10}" y1="${ty-7}" y2="${ty+7}" stroke="var(--c)" stroke-width="2"/>`}}});s+='</g>'});
+ return `<div class="scroll"><svg class="erd" viewBox="0 0 ${X[1]+W+30} ${VH}" style="min-width:640px">${lines}${s}</svg></div>`};
+
+const seqd=([A,M])=>{const W=820,n=A.length,x=i=>70+i*((W-140)/(n-1)),VH=90+M.length*50;let s='';
+ A.forEach((a,i)=>{s+=`<line x1="${x(i)}" x2="${x(i)}" y1="52" y2="${VH-10}" stroke="var(--rule)" stroke-width="2" stroke-dasharray="4 4"/><rect x="${x(i)-62}" y="10" width="124" height="38" rx="9" fill="${i===0?'var(--c)':'var(--paper)'}" stroke="var(--ink)" stroke-width="1.5"/><text x="${x(i)}" y="34" text-anchor="middle" class="sa"${i===0?' style="fill:#fff"':''}>${a}</text>`});
+ M.forEach(([a,b,t],k)=>{const y=82+k*50;if(a===b){s+=`<path d="M${x(a)} ${y} h36 v20 h-36" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M${x(a)+8} ${y+14} L${x(a)} ${y+20} L${x(a)+8} ${y+26}" fill="none" stroke="var(--ink)" stroke-width="1.6"/><text x="${x(a)+44}" y="${y+14}" class="sm">${k+1}. ${t}</text>`}else{const d=b>a?1:-1;s+=`<line x1="${x(a)}" x2="${x(b)-d*4}" y1="${y+14}" y2="${y+14}" stroke="${k===M.length-1?'var(--c)':'var(--ink)'}" stroke-width="1.8"/><path d="M${x(b)-d*12} ${y+8} L${x(b)-d*2} ${y+14} L${x(b)-d*12} ${y+20}" fill="${k===M.length-1?'var(--c)':'var(--ink)'}"/><text x="${(x(a)+x(b))/2}" y="${y+6}" text-anchor="middle" class="sm">${k+1}. ${t}</text>`}});
+ return `<div class="scroll"><svg class="seq" viewBox="0 0 ${W} ${VH}" style="min-width:680px">${s}</svg></div>`};
+
+const apit=a=>`<div class="scroll"><table class="api"><thead><tr><th>Method</th><th>Endpoint</th><th>Purpose</th></tr></thead><tbody>${a.map(([m,u,d])=>`<tr><td><span class="m m-${m}">${m}</span></td><td><code>${u}</code></td><td>${d}</td></tr>`).join('')}</tbody></table></div>`;
+
+const deck=(p,i)=>{const sl=[
+ `<div class="sl s1"><div><span class="cat">${CATS[p.c][0]} · Case study</span><h2>${p.t}</h2><p>${p.k}</p><small>Zahra Nawaz</small></div><div class="cv">${cover(p,i+1)}</div></div>`,
+ `<div class="sl s2"><span class="cat">The problem</span><b>${p.st[0]}</b><p>${p.st[1]}</p></div>`,
+ `<div class="sl s3"><span class="cat">Context</span><p class="q">${p.i[0]}</p></div>`,
+ `<div class="sl s3"><span class="cat">The idea</span><p class="q">${p.i[1]}</p></div>`,
+ `<div class="sl s4"><span class="cat">How it works</span>${arch(p)}</div>`,
+ `<div class="sl s5"><span class="cat">Design principles</span><ol>${p.d.map(x=>`<li>${x}</li>`).join('')}</ol></div>`,
+ `<div class="sl s6"><span class="cat">Process</span><div class="sdlc">${p.sd.map((x,j)=>`<div><b>${PH[j]}</b><span>${x}</span></div>`).join('')}</div></div>`,
+ p.out?`<div class="sl s2"><span class="cat">Results</span><div class="outs">${p.out.map(o=>`<div><b>${o[0]}</b><span>${o[1]}</span></div>`).join('')}</div></div>`:`<div class="sl s2"><span class="cat">Next</span><p>Pilot with real users, measure, and iterate.</p><small>zahramujahid739@gmail.com</small></div>`];
+ return `<div class="deck" tabindex="0" aria-label="Slide deck"><div class="track">${sl.map((s,k)=>`<div class="slide" aria-label="Slide ${k+1} of ${sl.length}">${s}<em>${k+1} / ${sl.length}</em></div>`).join('')}</div><div class="dctl"><button type="button" data-d="-1" aria-label="Previous slide">←</button><button type="button" data-d="1" aria-label="Next slide">→</button><button type="button" data-fs>Present full screen</button></div></div>`};
+const PH=['Discover','Define & design','Build','Test','Ship & iterate'];
+
+
+const grid=document.getElementById('grid'),filters=document.getElementById('filters');
+let cur='all';
+const drawGrid=()=>{grid.innerHTML=P.filter(p=>cur==='all'||p.c===cur).map(p=>`<a class="card" href="#${p.s}" style="--c:${CATS[p.c][1]}"><div class="cover">${cover(p,P.indexOf(p)+1)}</div><div class="meta"><span class="cat">${CATS[p.c][0]}</span><h3>${p.t}</h3><p>${p.k}</p></div></a>`).join('')};
+filters.innerHTML=`<button data-f="all" aria-pressed="true">All work · ${P.length}</button>`+Object.entries(CATS).map(([k,[n,c]])=>`<button data-f="${k}" aria-pressed="false" style="--c:${c}"><i></i>${n} · ${P.filter(p=>p.c===k).length}</button>`).join('');
+filters.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawGrid()});
+drawGrid();
+
+const caseEl=document.getElementById('case');
+const show=()=>{const s=location.hash.slice(1);const i=P.findIndex(p=>p.s===s);
+ if(i<0){document.title='Zahra Nawaz · Design Portfolio';document.body.classList.remove('reading');document.documentElement.style.removeProperty('--acc');if(['work','about','contact'].includes(s)){const t=document.getElementById(s);t&&t.scrollIntoView()}return}
+ const p=P[i],x=X[p.s],c=CATS[p.c][1],pv=P[(i-1+P.length)%P.length],nx=P[(i+1)%P.length];
+ document.documentElement.style.setProperty('--acc',c);
+ caseEl.style.setProperty('--c',c);
+ caseEl.innerHTML=`
+ <section class="band chead"><div class="wrap"><div><a class="back" href="#work">← All work</a><span class="cat">${CATS[p.c][0]}</span><h1 style="font-size:clamp(40px,6vw,76px)">${p.t}</h1><p class="k">${p.k}</p><div class="facts">${p.sk.map(x=>`<span>${x}</span>`).join('')}</div></div><div class="cover">${cover(p,i+1)}</div></div></section>
+ <section class="band sec"><div class="wrap"><div><div class="lbl"><small>Why it matters</small>The problem</div><div class="stat"><b>${p.st[0]}</b><span>${p.st[1]}</span></div></div><div>${p.i.map(x=>`<p>${x}</p>`).join('')}${chart(p)}${p.out?`<div class="outs">${p.out.map(o=>`<div><b>${o[0]}</b><span>${o[1]}</span></div>`).join('')}</div>`:''}</div></div></section>
+ <section class="band sec"><div class="wrap" style="grid-template-columns:minmax(0,1fr)"><div class="lbl"><small>System design</small>Architecture</div><div class="plate">${arch(p)}<p class="note">Highlighted blocks are the core of the system. Data moves left to right.</p></div>
+ <div class="lbl" style="margin-top:28px"><small>Behaviour</small>Sequence of one request</div><div class="plate">${seqd(x.sq)}</div></div></section>
+ <section class="band sec"><div class="wrap" style="grid-template-columns:minmax(0,1fr)"><div class="lbl"><small>Data</small>Schema</div><p>The core entities and how they relate. PK marks a primary key, FK a foreign key; crow's feet mark the "many" side of each relationship.</p><div class="plate">${erd(x.er)}</div><div class="lbl" style="margin-top:28px"><small>Interfaces</small>API</div>${apit(x.api)}</div></section>
+ <section class="band sec"><div class="wrap" style="grid-template-columns:minmax(0,1fr)"><div class="lbl"><small>Interface</small>Screen flow</div>
+ <div class="flowsc"><figure>${wire(p.w,x.n)}<figcaption>Screen 1 · ${p.w.h}</figcaption></figure><span class="arr" aria-hidden="true">→</span><figure>${wire(x.w2)}<figcaption>Screen 2 · ${x.w2.h}</figcaption></figure></div>
+ <ol class="notes">${p.d.map(d=>`<li>${d}</li>`).join('')}</ol><p class="note">Numbered markers on screen 1 match the notes. Values shown are illustrative.</p></div></section>
+ <section class="band sec"><div class="wrap" style="grid-template-columns:minmax(0,1fr)"><div class="lbl"><small>Process</small>From research to release</div><div class="sdlc">${p.sd.map((x,j)=>`<div><b>${PH[j]}</b><span>${x}</span></div>`).join('')}</div></div></section>
+ <section class="band sec"><div class="wrap" style="grid-template-columns:minmax(0,1fr)"><div class="lbl"><small>Presentation</small>Pitch deck</div>${deck(p,i)}</div></section>
+ <section class="band"><div class="wrap pager"><a href="#${pv.s}"><small>← Previous</small><b>${pv.t}</b></a><a href="#${nx.s}" style="text-align:right"><small>Next →</small><b>${nx.t}</b></a></div></section>`;
+ document.body.classList.add('reading');window.scrollTo(0,0);document.title=p.t+' · Zahra Nawaz'};
+caseEl.addEventListener('click',e=>{const b=e.target.closest('.dctl button');if(!b)return;const dk=b.closest('.deck'),t=dk.querySelector('.track');if(b.hasAttribute('data-fs')){try{const r=dk.requestFullscreen&&dk.requestFullscreen();r&&r.catch&&r.catch(()=>{})}catch(_){}return}t.scrollBy({left:t.clientWidth*+b.dataset.d,behavior:'smooth'})});
+caseEl.addEventListener('keydown',e=>{const dk=e.target.closest&&e.target.closest('.deck');if(!dk)return;const t=dk.querySelector('.track');if(e.key==='ArrowRight'){t.scrollBy({left:t.clientWidth,behavior:'smooth'});e.preventDefault()}if(e.key==='ArrowLeft'){t.scrollBy({left:-t.clientWidth,behavior:'smooth'});e.preventDefault()}});
+window.addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
